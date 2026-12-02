@@ -75,7 +75,7 @@ def put(
 def patch(
     client: FullClientProto,
     path: str,
-    params: dict[str, Any] | None = None,
+    params: JsonBody | None = None,
 ) -> requests.Response:
     """Send a PATCH request."""
     return _send_api_request("PATCH", client, path, params)

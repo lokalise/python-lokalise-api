@@ -7,7 +7,7 @@ Endpoint parent classes inherited by specific endpoints.
 
 from abc import ABC, abstractmethod
 from string import Template
-from typing import TYPE_CHECKING, Any, Generic, Literal, TypeVar
+from typing import TYPE_CHECKING, Any, ClassVar, Generic, Literal, TypeVar
 
 from requests import Response
 
@@ -43,7 +43,9 @@ class Endpoint(Generic[ResponseT], ABC):
     """
 
     PATH: str = ""
-    UPDATE_METHOD: Literal["PUT", "PATCH"] = "PUT"
+    FIND_PATH: ClassVar[str | None] = None
+    UPDATE_PATH: ClassVar[str | None] = None
+    UPDATE_METHOD: ClassVar[Literal["PUT", "PATCH"]] = "PUT"
 
     def __init__(self, client: "BaseClient") -> None:
         """Create a new endpoint."""
@@ -67,7 +69,11 @@ class Endpoint(Generic[ResponseT], ABC):
         params: dict[str, Any] | None = None,
         **ids: str | int | None,
     ) -> ResponseT:
-        path = self.path_with_params(**ids)
+        if self.FIND_PATH is None:
+            path = self.path_with_params(**ids)
+        else:
+            path = self._path_with_params(self.FIND_PATH, **ids)
+
         return self._build_response(request.get(self.client, path, params))
 
     def create(
@@ -91,8 +97,17 @@ class Endpoint(Generic[ResponseT], ABC):
         if wrapper_attr and params is not None:
             params = {wrapper_attr: params if isinstance(params, list) else [params]}
 
-        path = self.path_with_params(**ids)
-        return self._build_response(request.put(self.client, path, params))
+        if self.UPDATE_PATH is None:
+            path = self.path_with_params(**ids)
+        else:
+            path = self._path_with_params(self.UPDATE_PATH, **ids)
+
+        if self.UPDATE_METHOD == "PATCH":
+            response = request.patch(self.client, path, params)
+        else:
+            response = request.put(self.client, path, params)
+
+        return self._build_response(response)
 
     def delete(
         self,
@@ -108,6 +123,15 @@ class Endpoint(Generic[ResponseT], ABC):
 
     def path_with_params(self, **ids: str | int | None) -> str:
         """Generate a relative endpoint path using the provided IDs."""
+        return self._path_with_params(self.PATH, **ids)
+
+    def _path_with_params(
+        self,
+        template: str,
+        /,
+        **ids: str | int | None,
+    ) -> str:
+        """Substitute IDs into the given path template."""
         values: dict[str, str | int] = {
             "parent_id": "",
             "resource_id": "",
@@ -117,7 +141,7 @@ class Endpoint(Generic[ResponseT], ABC):
         values.update({key: value for key, value in ids.items() if value is not None})
 
         try:
-            return Template(self.PATH).substitute(values)
+            return Template(template).substitute(values)
         except KeyError as exc:
             raise ValueError(f"Missing required path parameter: {exc}") from None
 

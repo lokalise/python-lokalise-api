@@ -4,14 +4,22 @@ lokalise.client_vantage
 This module contains the Lokalise Vantage API client definition.
 """
 
+from lokalise.client_methods.vantage.content_units import ContentUnitMethods
+from lokalise.client_methods.vantage.project_languages import (
+    ProjectLanguageMethods,
+)
+from lokalise.client_methods.vantage.projects import ProjectMethods
+from lokalise.client_methods.vantage.segments import SegmentMethods
+
 from .base_client import BaseClient
-from .client_methods.vantage.content_units import ContentUnitMethods
 from .types import Number
 
 BASE_URL_VANTAGE = "https://api.lokalise.com/vantage/v1/"
 
 
-class ClientVantage(BaseClient, ContentUnitMethods):
+class ClientVantage(
+    BaseClient, ContentUnitMethods, ProjectLanguageMethods, SegmentMethods, ProjectMethods
+):
     """Client used to send Lokalise Vantage API requests."""
 
     def __init__(

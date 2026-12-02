@@ -55,7 +55,7 @@ force-include = { "typings/lokalise" = "lokalise" }
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 norecursedirs = ".git .github tmp* .eggs bin build include lib share src lokalise docs"
-addopts = "-s --cov=lokalise --cov-report=term --cov-report=html"
+addopts = "-s --cov=lokalise --cov-report=term --cov-report=html --import-mode=importlib"
 
 [tool.black]
 line-length = 100

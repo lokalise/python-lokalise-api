@@ -1,0 +1,116 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: GET
+    uri: https://api.lokalise.com/vantage/v1/projects/019d29d9-de47-7a57-ac2d-53194197d213/content-units/019d29da-3fee-8fad-b137-bb110afc5af0/segments?limit=1
+  response:
+    body:
+      string: '{"data":[{"id":"019d29da-401d-31f1-7eef-1e2dc7d22298","number":0,"value":"Alice
+        was beginning to get very tired of sitting by her sister on the","status":"APPROVED","lastChangeSource":"IMPORT","contentLanguageId":"019d29d9-de52-7ba2-87c6-b5355ebf9c72","contentUnitId":"019d29da-3fee-8fad-b137-bb110afc5af0","projectId":"019d29d9-de47-7a57-ac2d-53194197d213","metadata":null,"createdAt":"2026-03-26T11:14:22.360Z","updatedAt":"2026-03-26T11:14:22.360Z"}],"meta":{"count":1,"cursor":"019d29da-401d-31f1-7eef-1e2dc7d22298","hasMore":true}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '536'
+      Content-Type:
+      - application/json; charset=utf-8
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - 1388dbd8-9a2d-9b4b-a9dd-69ffb9537557
+      x-xss-protection:
+      - '0'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: GET
+    uri: https://api.lokalise.com/vantage/v1/projects/019d29d9-de47-7a57-ac2d-53194197d213/content-units/019d29da-3fee-8fad-b137-bb110afc5af0/segments?limit=1&after=019d29da-401d-31f1-7eef-1e2dc7d22298
+  response:
+    body:
+      string: '{"data":[{"id":"019d29da-cd10-9b67-afe8-1fd14d0a5dee","number":0,"value":"Updated
+        translation","status":"APPROVED","lastChangeSource":"HUMAN","contentLanguageId":"019d29d9-de52-7ba2-87c6-b5355efd2aa7","contentUnitId":"019d29da-3fee-8fad-b137-bb110afc5af0","projectId":"019d29d9-de47-7a57-ac2d-53194197d213","metadata":null,"createdAt":"2026-03-26T11:14:58.441Z","updatedAt":"2026-10-28T14:43:16.394Z"}],"meta":{"count":1,"cursor":"019d29da-cd10-9b67-afe8-1fd14d0a5dee","hasMore":true}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '485'
+      Content-Type:
+      - application/json; charset=utf-8
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - 77896ebc-cfb6-9a98-b140-05bc6b0bd480
+      x-xss-protection:
+      - '0'
+    status:
+      code: 200
+      message: OK
+version: 1

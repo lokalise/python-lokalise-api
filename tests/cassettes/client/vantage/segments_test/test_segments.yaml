@@ -1,0 +1,72 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: GET
+    uri: https://api.lokalise.com/vantage/v1/projects/019d29d9-de47-7a57-ac2d-53194197d213/content-units/019d29da-3fee-8fad-b137-bb110afc5af0/segments
+  response:
+    body:
+      string: "{\"data\":[{\"id\":\"019d29da-401d-31f1-7eef-1e2dc7d22298\",\"number\":0,\"value\":\"Alice
+        was beginning to get very tired of sitting by her sister on the\",\"status\":\"APPROVED\",\"lastChangeSource\":\"IMPORT\",\"contentLanguageId\":\"019d29d9-de52-7ba2-87c6-b5355ebf9c72\",\"contentUnitId\":\"019d29da-3fee-8fad-b137-bb110afc5af0\",\"projectId\":\"019d29d9-de47-7a57-ac2d-53194197d213\",\"metadata\":null,\"createdAt\":\"2026-03-26T11:14:22.360Z\",\"updatedAt\":\"2026-03-26T11:14:22.360Z\"},{\"id\":\"019d29da-cd10-9b67-afe8-1fd14d0a5dee\",\"number\":0,\"value\":\"Updated
+        translation\",\"status\":\"APPROVED\",\"lastChangeSource\":\"HUMAN\",\"contentLanguageId\":\"019d29d9-de52-7ba2-87c6-b5355efd2aa7\",\"contentUnitId\":\"019d29da-3fee-8fad-b137-bb110afc5af0\",\"projectId\":\"019d29d9-de47-7a57-ac2d-53194197d213\",\"metadata\":null,\"createdAt\":\"2026-03-26T11:14:58.441Z\",\"updatedAt\":\"2026-10-28T14:43:16.394Z\"},{\"id\":\"019d29da-401d-31f1-7eef-1e2e7272e8c4\",\"number\":1,\"value\":\"bank,
+        and of having nothing to do.\",\"status\":\"APPROVED\",\"lastChangeSource\":\"IMPORT\",\"contentLanguageId\":\"019d29d9-de52-7ba2-87c6-b5355ebf9c72\",\"contentUnitId\":\"019d29da-3fee-8fad-b137-bb110afc5af0\",\"projectId\":\"019d29d9-de47-7a57-ac2d-53194197d213\",\"metadata\":{\"prefix\":\"\\n\"},\"createdAt\":\"2026-03-26T11:14:22.360Z\",\"updatedAt\":\"2026-03-26T11:14:22.360Z\"},{\"id\":\"019d29da-cd10-9b67-afe8-1fd213e7e512\",\"number\":1,\"value\":\"rive,
+        et de n'avoir rien \xE0 faire.\",\"status\":\"PENDING_REVIEW\",\"lastChangeSource\":\"AI\",\"contentLanguageId\":\"019d29d9-de52-7ba2-87c6-b5355efd2aa7\",\"contentUnitId\":\"019d29da-3fee-8fad-b137-bb110afc5af0\",\"projectId\":\"019d29d9-de47-7a57-ac2d-53194197d213\",\"metadata\":{\"prefix\":\"\\n\"},\"createdAt\":\"2026-03-26T11:14:58.441Z\",\"updatedAt\":\"2026-03-26T11:16:17.983Z\"},{\"id\":\"019d29da-401d-31f1-7eef-1e2ec59c0a3c\",\"number\":2,\"value\":\"Once
+        or twice she had peeped into the\",\"status\":\"APPROVED\",\"lastChangeSource\":\"IMPORT\",\"contentLanguageId\":\"019d29d9-de52-7ba2-87c6-b5355ebf9c72\",\"contentUnitId\":\"019d29da-3fee-8fad-b137-bb110afc5af0\",\"projectId\":\"019d29d9-de47-7a57-ac2d-53194197d213\",\"metadata\":{\"prefix\":\"
+        \"},\"createdAt\":\"2026-03-26T11:14:22.360Z\",\"updatedAt\":\"2026-03-26T11:14:22.360Z\"},{\"id\":\"019d29da-cd10-9b67-afe8-1fd2649d53b9\",\"number\":2,\"value\":\"Une
+        ou deux fois, elle avait jet\xE9 un coup d'\u0153il dans le\",\"status\":\"APPROVED\",\"lastChangeSource\":\"HUMAN\",\"contentLanguageId\":\"019d29d9-de52-7ba2-87c6-b5355efd2aa7\",\"contentUnitId\":\"019d29da-3fee-8fad-b137-bb110afc5af0\",\"projectId\":\"019d29d9-de47-7a57-ac2d-53194197d213\",\"metadata\":{\"prefix\":\"
+        \"},\"createdAt\":\"2026-03-26T11:14:58.441Z\",\"updatedAt\":\"2026-07-08T12:50:41.724Z\"},{\"id\":\"019d29da-401d-31f1-7eef-1e2fa9c3ee5d\",\"number\":3,\"value\":\"book
+        her sister was reading, but it had no pictures or conversations in\",\"status\":\"APPROVED\",\"lastChangeSource\":\"IMPORT\",\"contentLanguageId\":\"019d29d9-de52-7ba2-87c6-b5355ebf9c72\",\"contentUnitId\":\"019d29da-3fee-8fad-b137-bb110afc5af0\",\"projectId\":\"019d29d9-de47-7a57-ac2d-53194197d213\",\"metadata\":{\"prefix\":\"\\n\"},\"createdAt\":\"2026-03-26T11:14:22.360Z\",\"updatedAt\":\"2026-03-26T11:14:22.360Z\"},{\"id\":\"019d29da-cd10-9b67-afe8-1fd26fb27045\",\"number\":3,\"value\":\"livre
+        que lisait sa s\u0153ur, mais il n'y avait ni images ni conversations\",\"status\":\"APPROVED\",\"lastChangeSource\":\"HUMAN\",\"contentLanguageId\":\"019d29d9-de52-7ba2-87c6-b5355efd2aa7\",\"contentUnitId\":\"019d29da-3fee-8fad-b137-bb110afc5af0\",\"projectId\":\"019d29d9-de47-7a57-ac2d-53194197d213\",\"metadata\":{\"prefix\":\"\\n\"},\"createdAt\":\"2026-03-26T11:14:58.441Z\",\"updatedAt\":\"2026-07-08T12:53:05.629Z\"},{\"id\":\"019d29da-401d-31f1-7eef-1e305599c9e9\",\"number\":4,\"value\":\"it,
+        \\\"and what is the use of a book,\\\" thought Alice, \\\"without pictures
+        or\",\"status\":\"APPROVED\",\"lastChangeSource\":\"IMPORT\",\"contentLanguageId\":\"019d29d9-de52-7ba2-87c6-b5355ebf9c72\",\"contentUnitId\":\"019d29da-3fee-8fad-b137-bb110afc5af0\",\"projectId\":\"019d29d9-de47-7a57-ac2d-53194197d213\",\"metadata\":{\"prefix\":\"\\n\"},\"createdAt\":\"2026-03-26T11:14:22.360Z\",\"updatedAt\":\"2026-03-26T11:14:22.360Z\"},{\"id\":\"019d29da-cd10-9b67-afe8-1fd347124f91\",\"number\":4,\"value\":\"dedans,
+        \xAB et \xE0 quoi sert un livre, \xBB pensa Alice, \xAB sans images ni\",\"status\":\"APPROVED\",\"lastChangeSource\":\"HUMAN\",\"contentLanguageId\":\"019d29d9-de52-7ba2-87c6-b5355efd2aa7\",\"contentUnitId\":\"019d29da-3fee-8fad-b137-bb110afc5af0\",\"projectId\":\"019d29d9-de47-7a57-ac2d-53194197d213\",\"metadata\":{\"prefix\":\"\\n\"},\"createdAt\":\"2026-03-26T11:14:58.441Z\",\"updatedAt\":\"2026-07-08T12:53:59.204Z\"},{\"id\":\"019d29da-401e-c28d-87e4-2063b733de0f\",\"number\":5,\"value\":\"conversations?\\\"\",\"status\":\"APPROVED\",\"lastChangeSource\":\"IMPORT\",\"contentLanguageId\":\"019d29d9-de52-7ba2-87c6-b5355ebf9c72\",\"contentUnitId\":\"019d29da-3fee-8fad-b137-bb110afc5af0\",\"projectId\":\"019d29d9-de47-7a57-ac2d-53194197d213\",\"metadata\":{\"prefix\":\"\\n\"},\"createdAt\":\"2026-03-26T11:14:22.360Z\",\"updatedAt\":\"2026-03-26T11:14:22.360Z\"},{\"id\":\"019d29da-cd10-9b67-afe8-1fd3b3055f4c\",\"number\":5,\"value\":\"conversations
+        ? \xBB\",\"status\":\"PENDING_REVIEW\",\"lastChangeSource\":\"AI\",\"contentLanguageId\":\"019d29d9-de52-7ba2-87c6-b5355efd2aa7\",\"contentUnitId\":\"019d29da-3fee-8fad-b137-bb110afc5af0\",\"projectId\":\"019d29d9-de47-7a57-ac2d-53194197d213\",\"metadata\":{\"prefix\":\"\\n\"},\"createdAt\":\"2026-03-26T11:14:58.441Z\",\"updatedAt\":\"2026-03-26T11:16:17.983Z\"}],\"meta\":{\"count\":12,\"cursor\":\"019d29da-cd10-9b67-afe8-1fd3b3055f4c\",\"hasMore\":false}}"
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '5273'
+      Content-Type:
+      - application/json; charset=utf-8
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - 5326bdf8-0414-90f4-8d90-198fed879919
+      x-xss-protection:
+      - '0'
+    status:
+      code: 200
+      message: OK
+version: 1

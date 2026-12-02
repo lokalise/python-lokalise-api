@@ -4,7 +4,6 @@ Contains fixture functions for the tests.
 
 import os
 from pathlib import Path
-from types import ModuleType
 from typing import Any, Protocol, cast
 
 import lokalise
@@ -24,8 +23,8 @@ FILTERED_RESPONSE_HEADERS = {
 }
 
 
-class _ReqWithModule(Protocol):
-    module: ModuleType | None
+class _ReqWithPath(Protocol):
+    path: Path
 
 
 def scrub_response_headers(response: dict[str, Any]) -> dict[str, Any]:
@@ -64,12 +63,12 @@ def vcr_config() -> dict[str, Any]:
 
 
 @pytest.fixture(scope="module")
-def vcr_cassette_dir(request: _ReqWithModule) -> str:
+def vcr_cassette_dir(request: _ReqWithPath) -> str:
     """Sets the path to save cassettes to."""
-    module = request.module
-    mod_name = module.__name__ if module is not None else "unknown"
-    mod_path = mod_name.replace(".", os.sep)
-    return os.path.join("tests", "cassettes", mod_path)
+    relative_path = request.path.relative_to(Path("tests").resolve())
+    cassette_dir = Path("tests/cassettes") / relative_path.with_suffix("")
+
+    return str(cassette_dir)
 
 
 @pytest.fixture(scope="module")
