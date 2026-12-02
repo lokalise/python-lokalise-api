@@ -8,41 +8,39 @@ from collections.abc import Iterator, Sequence
 from typing import Any, ClassVar, Generic, TypeVar, cast, overload
 
 from ..models.base_model import BaseModel
+from ..models.resource_model import ResourceModel
 
-TModel = TypeVar("TModel", bound=BaseModel)
+TModel = TypeVar("TModel", bound=ResourceModel)
 
 
 class BaseCollection(Sequence[TModel], Generic[TModel]):
-    """Abstract base class for resources collections.
+    """Base class for API resource collections.
 
-    :attribute DATA_KEY: contains the key name that should be used to fetch
-    collection data. Response usually arrives in the following format:
-    {"project_id": "abc", "contributors": [{"user_id": 1}, {"user_id": 2}]}
-    In this case, the DATA_KEY would be "contributors"
+    :attribute DATA_KEY: Key used to retrieve resource items
+        from the response body. For example, ``contributors``
+        for an Expert API response or ``data`` for a Vantage
+        API response.
 
-    :attribute MODEL_KLASS: tells which class to use to produce models for each
-    item in the collection.
+    :attribute MODEL_KLASS: Model class used to represent
+        individual collection items.
 
-    :attribute COMMON_ATTRS: list of common attributes that the collections may have.
+    :attribute COMMON_ATTRS: Additional top-level response
+        attributes to expose on the collection.
     """
 
     DATA_KEY: ClassVar[str] = ""
-    MODEL_KLASS: ClassVar[type[BaseModel]] = BaseModel
-    COMMON_ATTRS: ClassVar[tuple[str, ...]] = ()    
+    MODEL_KLASS: ClassVar[type[ResourceModel]] = BaseModel
+    COMMON_ATTRS: ClassVar[tuple[str, ...]] = ()
 
     items: list[TModel]
 
     def __init__(self, raw_data: dict[str, Any]) -> None:
-        """Creates a new collection.
-        To get access to collection data, use `items` attribute.
-        Pagination-related data is stored inside the following attributes:
+        """Create a collection from parsed API response data.
 
-            total_count
-            page_count
-            limit
-            current_page
+        Individual resources are converted into model instances
+        and stored in the ``items`` attribute.
 
-        :param raw_data: Data returned by the API
+        :param raw_data: Data returned by the API.
         """
         self.__extract_common_attrs(raw_data)
         self.items = self.__build_items(raw_data)
@@ -60,7 +58,6 @@ class BaseCollection(Sequence[TModel], Generic[TModel]):
 
     def __getitem__(self, index: int | slice) -> TModel | list[TModel]:
         return self.items[index]
-
 
     def __extract_common_attrs(self, raw_data: dict[str, Any]) -> None:
         """Fetches common data from the response and sets the

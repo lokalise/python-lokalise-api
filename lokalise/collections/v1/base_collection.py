@@ -1,8 +1,8 @@
-
 """
 lokalise.collections.v1.base_collection
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Base collection for Lokalise API v1 resources.
+
+Base collection for Lokalise Expert API v1 resources.
 """
 
 from typing import Any, ClassVar
@@ -12,7 +12,7 @@ from lokalise.mixins.cursor_pagination import CursorPaginationMixin
 
 
 class BaseCollectionV1(CursorPaginationMixin, BaseCollection[TModel]):
-    """Collection for API v1 cursor-paginated responses."""
+    """Collection for Expert API v1 cursor-paginated responses."""
 
     DATA_KEY: ClassVar[str] = "data"
 

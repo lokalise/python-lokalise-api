@@ -1,12 +1,8 @@
-"""
-lokalise.client_methods.endpoint_provider
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-A simple mixin with a shared protocol.
-"""
-
 from typing import TYPE_CHECKING, Literal, Protocol, overload
 
-from lokalise.endpoints.base_endpoint import BaseEndpoint
+from lokalise.endpoints.base_endpoint import BaseEndpoint, Endpoint
+from lokalise.endpoints.vantage.base_endpoint import BaseVantageEndpoint
+from lokalise.response.base import BaseResponse
 
 if TYPE_CHECKING:
     from lokalise.endpoints.branches_endpoint import BranchesEndpoint
@@ -16,6 +12,7 @@ if TYPE_CHECKING:
     from lokalise.endpoints.translation_statuses_endpoint import TranslationStatusesEndpoint
     from lokalise.endpoints.webhooks_endpoint import WebhooksEndpoint
 
+
 class EndpointProviderMixin(Protocol):
     """Protocol for classes that provide endpoint loading."""
 
@@ -23,7 +20,7 @@ class EndpointProviderMixin(Protocol):
         self,
         name: str,
         namespace: str | None = None,
-    ) -> BaseEndpoint: ...
+    ) -> Endpoint[BaseResponse]: ...
 
     @overload
     def expert_endpoint(
@@ -62,12 +59,31 @@ class EndpointProviderMixin(Protocol):
     ) -> ProjectsEndpoint: ...
 
     @overload
-    def expert_endpoint(
-        self,
-        name: str,
-    ) -> BaseEndpoint:
-        ...
+    def expert_endpoint(self, name: str) -> BaseEndpoint: ...
 
     def expert_endpoint(self, name: str) -> BaseEndpoint:
         """Load an Expert API endpoint with specialized typing."""
-        return self.get_endpoint(name)
+        endpoint = self.get_endpoint(name)
+
+        if not isinstance(endpoint, BaseEndpoint):
+            raise TypeError(f"Invalid Expert endpoint: {name}")
+
+        return endpoint
+
+    def vantage_endpoint(self, name: str) -> BaseVantageEndpoint:
+        """Load a Vantage API endpoint with specialized typing."""
+        endpoint = self.get_endpoint(name, namespace="vantage")
+
+        if not isinstance(endpoint, BaseVantageEndpoint):
+            raise TypeError(f"Invalid Vantage endpoint: {name}")
+
+        return endpoint
+
+    def v1_endpoint(self, name: str) -> BaseEndpoint:
+        """Load a v1 API endpoint."""
+        endpoint = self.get_endpoint(name, namespace="v1")
+
+        if not isinstance(endpoint, BaseEndpoint):
+            raise TypeError(f"Invalid v1 endpoint: {name}")
+
+        return endpoint

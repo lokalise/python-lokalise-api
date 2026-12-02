@@ -23,7 +23,7 @@ class TranslationProviderMethods(EndpointProviderMixin):
         :param dict params: (optional) Pagination parameters
         :return: Collection of translation providers
         """
-        raw_providers = self.get_endpoint("translation_providers").all(
+        raw_providers = self.expert_endpoint("translation_providers").all(
             params=params, parent_id=team_id
         )
         return TranslationProvidersCollection(raw_providers)
@@ -39,7 +39,7 @@ class TranslationProviderMethods(EndpointProviderMixin):
         :type translation_provider_id: str or int
         :return: Translation provider model
         """
-        raw_provider = self.get_endpoint("translation_providers").find(
+        raw_provider = self.expert_endpoint("translation_providers").find(
             parent_id=team_id, resource_id=translation_provider_id
         )
         return TranslationProviderModel(raw_provider)

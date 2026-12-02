@@ -1,11 +1,11 @@
-
 """
-lokalise.collections.expert_pagination
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+lokalise.mixins.expert_pagination
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Pagination behavior for Lokalise Expert collections.
 """
 
-from lokalise.response import ApiResponse
+from lokalise.response.expert import ApiResponse
+
 
 class ExpertPaginationMixin:
     """Pagination metadata from Lokalise Expert API headers."""
@@ -19,18 +19,10 @@ class ExpertPaginationMixin:
     def _load_pagination(self, response: ApiResponse) -> None:
         headers = response.headers
 
-        self.total_count = int(
-            headers.get("x-pagination-total-count", 0) or 0
-        )
-        self.page_count = int(
-            headers.get("x-pagination-page-count", 0) or 0
-        )
-        self.limit = int(
-            headers.get("x-pagination-limit", 0) or 0
-        )
-        self.current_page = int(
-            headers.get("x-pagination-page", 0) or 0
-        )
+        self.total_count = int(headers.get("x-pagination-total-count", 0) or 0)
+        self.page_count = int(headers.get("x-pagination-page-count", 0) or 0)
+        self.limit = int(headers.get("x-pagination-limit", 0) or 0)
+        self.current_page = int(headers.get("x-pagination-page", 0) or 0)
         self.next_cursor = headers.get("x-pagination-next-cursor")
 
     def is_last_page(self) -> bool:

@@ -1,10 +1,8 @@
-
 """
 Tests for the base collection.
 """
 
 import pytest
-
 from lokalise.collections.base_collection import BaseCollection
 from lokalise.models.base_model import BaseModel
 
@@ -49,25 +47,29 @@ def test_defaults_to_empty_collection() -> None:
 
 
 def test_builds_models() -> None:
-    collection = DummyCollection({
-        "items": [
-            {"id": 1},
-            {"id": 2},
-        ],
-    })
+    collection = DummyCollection(
+        {
+            "items": [
+                {"id": 1},
+                {"id": 2},
+            ],
+        }
+    )
 
     assert len(collection) == 2
     assert all(isinstance(item, BaseModel) for item in collection)
 
 
 def test_supports_indexing_and_slicing() -> None:
-    collection = DummyCollection({
-        "items": [
-            {"id": 1},
-            {"id": 2},
-            {"id": 3},
-        ],
-    })
+    collection = DummyCollection(
+        {
+            "items": [
+                {"id": 1},
+                {"id": 2},
+                {"id": 3},
+            ],
+        }
+    )
 
     assert collection[0] is collection.items[0]
     assert collection[-1] is collection.items[-1]
@@ -76,10 +78,12 @@ def test_supports_indexing_and_slicing() -> None:
 
 
 def test_ignores_unrelated_response_fields() -> None:
-    collection = DummyCollection({
-        "items": [],
-        "meta": {"count": 10},
-        "_pagination": "invalid",
-    })
+    collection = DummyCollection(
+        {
+            "items": [],
+            "meta": {"count": 10},
+            "_pagination": "invalid",
+        }
+    )
 
     assert collection.items == []

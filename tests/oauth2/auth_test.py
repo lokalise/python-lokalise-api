@@ -1,17 +1,16 @@
-
 """
 Tests for OAuth 2.0 authorization and token operations.
 """
 
 import os
 from typing import cast
+from unittest.mock import Mock, patch
 from urllib.parse import parse_qs, urlparse
-from unittest.mock import patch, Mock
 
 import pytest
 from lokalise import Auth
-from lokalise.errors import BadRequest
-from lokalise.response import ApiResponse
+from lokalise.errors.expert import BadRequest
+from lokalise.response.expert import ApiResponse
 from requests import Response
 
 

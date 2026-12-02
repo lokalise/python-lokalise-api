@@ -7,9 +7,10 @@ Module containing files endpoint.
 import warnings
 from typing import Any
 
+from lokalise.response.expert import ApiResponse
+
 from .. import request
 from .base_endpoint import BaseEndpoint
-from ..response import ApiResponse
 
 
 class FilesEndpoint(BaseEndpoint):
@@ -24,9 +25,7 @@ class FilesEndpoint(BaseEndpoint):
         :param ids: Identifiers for path generation
         """
         path = self.path_with_params(**ids)
-        return ApiResponse(
-            request.post(self.client, path + "upload", params)
-        )
+        return self._build_response(request.post(self.client, path + "upload", params))
 
     def download(self, params: dict[str, Any], **ids: str | int | None) -> ApiResponse:
         """Downloads files from the project.
@@ -36,9 +35,7 @@ class FilesEndpoint(BaseEndpoint):
         """
         path = self.path_with_params(**ids)
 
-        response = ApiResponse(
-            request.post(self.client, path + "download", params)
-        )
+        response = self._build_response(request.post(self.client, path + "download", params))
 
         if response.response_too_big:
             warnings.warn(
@@ -58,6 +55,4 @@ class FilesEndpoint(BaseEndpoint):
         :param ids: Identifiers for path generation
         """
         path = self.path_with_params(**ids)
-        return ApiResponse(
-            request.post(self.client, path + "async-download", params)
-        )
+        return self._build_response(request.post(self.client, path + "async-download", params))

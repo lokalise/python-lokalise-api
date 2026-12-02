@@ -5,17 +5,13 @@ This module contains the base Lokalise API client definition.
 """
 
 import importlib
-from typing import TypeVar, cast
+from typing import cast
 
+from lokalise.endpoints.base_endpoint import Endpoint
+from lokalise.response.base import BaseResponse
 from lokalise.utils import snake_to_camel
 
-from .endpoints.base_endpoint import BaseEndpoint
 from .types import FullClientProto, Number
-
-
-
-
-T = TypeVar("T", bound=BaseEndpoint)
 
 
 class BaseClient(FullClientProto):
@@ -124,19 +120,21 @@ class BaseClient(FullClientProto):
         self,
         name: str,
         namespace: str | None = None,
-    ) -> BaseEndpoint:
+    ) -> Endpoint[BaseResponse]:
         """Lazily load and cache an endpoint.
 
         Args:
             name: Endpoint name, such as ``projects`` or ``audit_logs``.
-            namespace: Optional nested endpoint package, such as ``v1``.
+            namespace: Optional nested endpoint package, such as
+                ``v1`` or ``vantage``.
         """
         endpoint_name = f"{name}_endpoint"
         attr_name = f"_{namespace}_{endpoint_name}" if namespace else f"_{endpoint_name}"
 
         cached = getattr(self, attr_name, None)
+
         if cached is not None:
-            return cast(BaseEndpoint, cached)
+            return cast(Endpoint[BaseResponse], cached)
 
         endpoint_class = self._load_endpoint_class(
             name,
@@ -154,12 +152,14 @@ class BaseClient(FullClientProto):
         name: str,
         endpoint_name: str,
         namespace: str | None,
-    ) -> type[BaseEndpoint]:
+    ) -> type[Endpoint[BaseResponse]]:
         class_name = snake_to_camel(endpoint_name)
 
         module_parts = [".endpoints"]
+
         if namespace:
             module_parts.append(namespace)
+
         module_parts.append(endpoint_name)
 
         module_path = ".".join(module_parts)
@@ -180,7 +180,7 @@ class BaseClient(FullClientProto):
 
         try:
             return cast(
-                type[BaseEndpoint],
+                type[Endpoint[BaseResponse]],
                 getattr(module, class_name),
             )
         except AttributeError as exc:

@@ -8,7 +8,7 @@ from typing import Any
 
 from lokalise.collections.contributors import ContributorsCollection
 from lokalise.models.contributor import ContributorModel
-from lokalise.response import ApiResponse
+from lokalise.response.expert import ApiResponse
 from lokalise.types import JsonBody
 
 from ..mixins.endpoint_provider import EndpointProviderMixin
@@ -26,7 +26,7 @@ class ContributorMethods(EndpointProviderMixin):
         :param dict params: (optional) Pagination params
         :return: Collection of contributors
         """
-        raw_contributors = self.get_endpoint("contributors").all(
+        raw_contributors = self.expert_endpoint("contributors").all(
             parent_id=project_id, params=params
         )
         return ContributorsCollection(raw_contributors)
@@ -39,7 +39,7 @@ class ContributorMethods(EndpointProviderMixin):
         :type contributor_id: int or str
         :return: Contributor model
         """
-        raw_contributor = self.get_endpoint("contributors").find(
+        raw_contributor = self.expert_endpoint("contributors").find(
             parent_id=project_id, resource_id=contributor_id
         )
         return ContributorModel(raw_contributor)
@@ -50,14 +50,12 @@ class ContributorMethods(EndpointProviderMixin):
         :param str project_id: ID of the project
         :return: Contributor model
         """
-        raw_contributor = self.get_endpoint("contributors").find(
+        raw_contributor = self.expert_endpoint("contributors").find(
             parent_id=project_id, resource_id="me"
         )
         return ContributorModel(raw_contributor)
 
-    def create_contributors(
-        self, project_id: str, params: JsonBody
-    ) -> ContributorsCollection:
+    def create_contributors(self, project_id: str, params: JsonBody) -> ContributorsCollection:
         """Creates one or more contributors inside the project
 
         :param str project_id: ID of the project
@@ -65,7 +63,7 @@ class ContributorMethods(EndpointProviderMixin):
         :type params: list or dict
         :return: Contributors collection
         """
-        raw_contributors = self.get_endpoint("contributors").create(
+        raw_contributors = self.expert_endpoint("contributors").create(
             params=params, wrapper_attr="contributors", parent_id=project_id
         )
 
@@ -82,7 +80,7 @@ class ContributorMethods(EndpointProviderMixin):
         :param dict params: Update parameters
         :return: Contributor model
         """
-        raw_contributor = self.get_endpoint("contributors").update(
+        raw_contributor = self.expert_endpoint("contributors").update(
             params=params, parent_id=project_id, resource_id=contributor_id
         )
         return ContributorModel(raw_contributor)
@@ -95,7 +93,7 @@ class ContributorMethods(EndpointProviderMixin):
         :type contributor_id: int or str
         :return: Dictionary with project ID and "contributor_deleted" set to True
         """
-        response = self.get_endpoint("contributors").delete(
+        response = self.expert_endpoint("contributors").delete(
             parent_id=project_id, resource_id=contributor_id
         )
         return response

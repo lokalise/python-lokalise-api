@@ -1,11 +1,11 @@
 from collections.abc import Mapping
 from typing import Any
 
+from .base import ClientError as ClientError
+
 JSONObject = dict[str, JSONValue]
 JSONList = list[JSONValue]
 JSONValue = str | int | float | bool | None | JSONObject | JSONList
-
-class ClientError(Exception): ...
 
 class APIError:
     status: int

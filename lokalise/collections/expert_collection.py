@@ -1,4 +1,3 @@
-
 """
 lokalise.collections.expert_collection
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -7,9 +6,10 @@ Base collection for Lokalise Expert API resources.
 
 from typing import Any, ClassVar
 
-from .base_collection import BaseCollection, TModel
-from ..response import ApiResponse
+from lokalise.response.expert import ApiResponse
+
 from ..mixins.expert_pagination import ExpertPaginationMixin
+from .base_collection import BaseCollection, TModel
 
 
 class ExpertCollection(ExpertPaginationMixin, BaseCollection[TModel]):

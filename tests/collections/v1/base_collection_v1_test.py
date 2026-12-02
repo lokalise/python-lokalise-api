@@ -1,10 +1,8 @@
-
 """
 Tests for API v1 collections and cursor pagination.
 """
 
 import pytest
-
 from lokalise.collections.v1.base_collection import BaseCollectionV1
 from lokalise.models.base_model import BaseModel
 
@@ -52,10 +50,12 @@ def test_rejects_non_boolean_has_more(
         TypeError,
         match="Expected 'has_more' to be a boolean",
     ):
-        DummyCollection({
-            "data": [],
-            "has_more": has_more,
-        })
+        DummyCollection(
+            {
+                "data": [],
+                "has_more": has_more,
+            }
+        )
 
 
 @pytest.mark.parametrize(
@@ -74,10 +74,12 @@ def test_rejects_invalid_next_cursor(
         TypeError,
         match="Expected 'next_cursor' to be a string or None",
     ):
-        DummyCollection({
-            "data": [],
-            "next_cursor": next_cursor,
-        })
+        DummyCollection(
+            {
+                "data": [],
+                "next_cursor": next_cursor,
+            }
+        )
 
 
 @pytest.mark.parametrize("next_cursor", [None, ""])
@@ -88,19 +90,23 @@ def test_requires_cursor_when_has_more_is_true(
         ValueError,
         match="'next_cursor' must be provided when 'has_more' is true",
     ):
-        DummyCollection({
-            "data": [],
-            "has_more": True,
-            "next_cursor": next_cursor,
-        })
+        DummyCollection(
+            {
+                "data": [],
+                "has_more": True,
+                "next_cursor": next_cursor,
+            }
+        )
 
 
 def test_accepts_cursor_when_has_more_is_true() -> None:
-    collection = DummyCollection({
-        "data": [],
-        "has_more": True,
-        "next_cursor": "next-page",
-    })
+    collection = DummyCollection(
+        {
+            "data": [],
+            "has_more": True,
+            "next_cursor": "next-page",
+        }
+    )
 
     assert collection.has_more is True
     assert collection.next_cursor == "next-page"
@@ -113,11 +119,13 @@ def test_accepts_cursor_when_has_more_is_true() -> None:
 def test_final_page(
     next_cursor: str | None,
 ) -> None:
-    collection = DummyCollection({
-        "data": [],
-        "has_more": False,
-        "next_cursor": next_cursor,
-    })
+    collection = DummyCollection(
+        {
+            "data": [],
+            "has_more": False,
+            "next_cursor": next_cursor,
+        }
+    )
 
     assert collection.has_more is False
     assert collection.next_cursor == next_cursor

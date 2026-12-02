@@ -95,6 +95,13 @@ def clientv1() -> lokalise.ClientV1:
 
 
 @pytest.fixture
+def client_vantage() -> lokalise.ClientVantage:
+    """Create a Vantage API client."""
+    token = os.getenv("LOKALISE_API_TOKEN") or "DUMMY_VANTAGE_API_TOKEN"
+    return lokalise.ClientVantage(token)
+
+
+@pytest.fixture
 def oauth_client() -> lokalise.OAuthClient:
     token = os.getenv("OAUTH2_TOKEN") or "DUMMY_OAUTH2_TOKEN"
     return lokalise.OAuthClient(

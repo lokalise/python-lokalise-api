@@ -1,22 +1,50 @@
 """
-lokalise.response_utils
-~~~~~~~~~~~~~~~~~~~~~~~
-This module provides helpers to process HTTP requests.
+lokalise.response.expert
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+HTTP response parsing and error handling for the Expert API.
 """
 
 import json
 from collections.abc import Mapping
-from typing import Any, NoReturn
+from typing import Any, NoReturn, cast
 
 from requests import Response
 
-from . import errors
+from ..errors import expert
+from .base import BaseResponse
 
 
-def raise_on_error(response: Response, data: Mapping[str, Any] | None) -> None:
-    """Raises an error for HTTP codes 400+"""
+class ApiResponse(BaseResponse):
+    """Parsed Expert API response with HTTP metadata."""
+
+    @staticmethod
+    def _check_error(response: Response, data: object) -> None:
+        if isinstance(data, dict):
+            raise_on_error(
+                response,
+                cast(dict[str, Any], data),
+            )
+        else:
+            raise_on_error(
+                response,
+                {"_raw_body": response.text},
+            )
+
+    @property
+    def response_too_big(self) -> bool:
+        """Whether the API marked the response as oversized."""
+        return "x-response-too-big" in self.headers
+
+
+def raise_on_error(
+    response: Response,
+    data: Mapping[str, Any] | None,
+) -> None:
+    """Raise an exception for an Expert API error."""
     has_error_flag = isinstance(data, Mapping) and "error" in data
     is_error_status = response.status_code >= 400
+
     if not (is_error_status or has_error_flag):
         return
 
@@ -43,17 +71,13 @@ def respond_with_error(
     headers: Mapping[str, str] | None = None,
     message_hint: str | None = None,
 ) -> NoReturn:
-    """Raises an error based on the HTTP status code.
-    If the status code is unknown, raises a generic ClientError
-
-    :param data: Response body from the API that usually contains error message
-    :param status_code: Response status code
-    """
+    """Raise an Expert API exception based on the HTTP status code."""
     if data and "_raw_body" in data:
         body_text = data["_raw_body"]
     else:
         body_text = json.dumps(data, ensure_ascii=False) if data is not None else ""
-    raise errors.error_from_http(
+
+    raise expert.error_from_http(
         status_code,
         message=message_hint,
         headers=headers,

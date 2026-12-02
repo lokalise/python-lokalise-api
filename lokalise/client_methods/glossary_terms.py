@@ -6,10 +6,10 @@ This module contains API client definition for glossary terms.
 
 from lokalise.collections.glossary_terms import GlossaryTermsCollection
 from lokalise.models.glossary_term import GlossaryTermModel
+from lokalise.response.expert import ApiResponse
+from lokalise.types import JsonBody
 
 from ..mixins.endpoint_provider import EndpointProviderMixin
-from lokalise.types import JsonBody
-from lokalise.response import ApiResponse
 
 
 class GlossaryTermsMethods(EndpointProviderMixin):
@@ -24,7 +24,7 @@ class GlossaryTermsMethods(EndpointProviderMixin):
         :param dict params: (optional) Request parameters
         :return: Collection of glossary terms
         """
-        raw_terms = self.get_endpoint("glossary_terms").all(params=params, parent_id=project_id)
+        raw_terms = self.expert_endpoint("glossary_terms").all(params=params, parent_id=project_id)
         return GlossaryTermsCollection(raw_terms)
 
     def glossary_term(self, project_id: str, glossary_term_id: str | int) -> GlossaryTermModel:
@@ -34,14 +34,12 @@ class GlossaryTermsMethods(EndpointProviderMixin):
         :param glossary_term_id: ID of the term to fetch
         :return: Glossary term model
         """
-        raw_term = self.get_endpoint("glossary_terms").find(
+        raw_term = self.expert_endpoint("glossary_terms").find(
             parent_id=project_id, resource_id=glossary_term_id
         )
         return GlossaryTermModel(raw_term)
 
-    def create_glossary_terms(
-        self, project_id: str, params: JsonBody
-    ) -> GlossaryTermsCollection:
+    def create_glossary_terms(self, project_id: str, params: JsonBody) -> GlossaryTermsCollection:
         """Creates one or more glossary terms in the project
 
         :param str project_id: ID of the project
@@ -49,22 +47,20 @@ class GlossaryTermsMethods(EndpointProviderMixin):
         :type params: list or dict
         :return: Glossary terms collection
         """
-        raw_terms = self.get_endpoint("glossary_terms").create(
+        raw_terms = self.expert_endpoint("glossary_terms").create(
             params=params, wrapper_attr="terms", parent_id=project_id
         )
 
         return GlossaryTermsCollection(raw_terms)
 
-    def update_glossary_terms(
-        self, project_id: str, params: JsonBody
-    ) -> GlossaryTermsCollection:
+    def update_glossary_terms(self, project_id: str, params: JsonBody) -> GlossaryTermsCollection:
         """Updates one or more glossary terms.
 
         :param str project_id: ID of the project
         :param dict params: Glossary terms parameters
         :return: Glossary terms collection
         """
-        raw_terms = self.get_endpoint("glossary_terms").update(
+        raw_terms = self.expert_endpoint("glossary_terms").update(
             params=params, wrapper_attr="terms", parent_id=project_id
         )
         return GlossaryTermsCollection(raw_terms)
@@ -79,7 +75,7 @@ class GlossaryTermsMethods(EndpointProviderMixin):
         :param list glossary_terms_ids: List of the term IDs to delete
         :return: Delete response
         """
-        response = self.get_endpoint("glossary_terms").delete(
+        response = self.expert_endpoint("glossary_terms").delete(
             params=glossary_terms_ids, wrapper_attr="terms", parent_id=project_id
         )
         return response

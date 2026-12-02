@@ -1,4 +1,4 @@
-from typing import Protocol, TypeAlias, Any
+from typing import Any, Protocol, TypeAlias
 
 Number: TypeAlias = int | float
 

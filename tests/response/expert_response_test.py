@@ -1,24 +1,21 @@
-
 """
-Tests for API response parsing and error handling.
+Tests for Expert API response parsing and error handling.
 """
 
 from unittest.mock import Mock, patch
 
 import pytest
-
-from lokalise.response import ApiResponse
-from lokalise.response_utils import respond_with_error
+from lokalise.response.expert import ApiResponse, respond_with_error
 
 
-def test_response_uses_raw_body_when_json_is_invalid():
+def test_response_uses_raw_body_when_json_is_invalid() -> None:
     response = Mock()
     response.json.side_effect = ValueError
     response.text = "not json"
     response.headers = {}
     response.status_code = 200
 
-    with patch("lokalise.response.raise_on_error") as raise_on_error:
+    with patch("lokalise.response.expert.raise_on_error") as raise_on_error:
         result = ApiResponse(response)
 
     assert result["_raw_body"] == "not json"
@@ -29,7 +26,7 @@ def test_response_uses_raw_body_when_json_is_invalid():
     )
 
 
-def test_response_preserves_headers():
+def test_response_preserves_headers() -> None:
     response = Mock()
     response.json.return_value = {"projects": []}
     response.headers = {
@@ -38,7 +35,7 @@ def test_response_preserves_headers():
     }
     response.status_code = 200
 
-    with patch("lokalise.response.raise_on_error"):
+    with patch("lokalise.response.expert.raise_on_error"):
         result = ApiResponse(response)
 
     assert result["projects"] == []
@@ -47,49 +44,27 @@ def test_response_preserves_headers():
     assert "_pagination" not in result
 
 
-def test_response_preserves_vantage_meta():
-    response = Mock()
-    response.json.return_value = {
-        "data": [],
-        "meta": {
-            "count": 0,
-            "cursor": None,
-            "hasMore": False,
-        },
-    }
-    response.headers = {}
-    response.status_code = 200
-
-    with patch("lokalise.response.raise_on_error"):
-        result = ApiResponse(response)
-
-    assert result["meta"]["count"] == 0
-    assert result["meta"]["cursor"] is None
-    assert result["meta"]["hasMore"] is False
-    assert "_pagination" not in result
-
-
-def test_response_too_big():
+def test_response_too_big() -> None:
     response = Mock()
     response.json.return_value = {"bundle_url": "example.zip"}
     response.headers = {"X-Response-Too-Big": "true"}
     response.status_code = 200
 
-    with patch("lokalise.response.raise_on_error"):
+    with patch("lokalise.response.expert.raise_on_error"):
         result = ApiResponse(response)
 
     assert result.response_too_big is True
     assert "_response_too_big" not in result
 
 
-def test_response_rejects_non_object_json():
+def test_response_rejects_non_object_json() -> None:
     response = Mock()
     response.json.return_value = ["unexpected", "array"]
     response.text = '["unexpected", "array"]'
     response.headers = {}
     response.status_code = 200
 
-    with patch("lokalise.response.raise_on_error"):
+    with patch("lokalise.response.expert.raise_on_error"):
         with pytest.raises(
             TypeError,
             match="Expected API response JSON to be an object",
@@ -97,11 +72,9 @@ def test_response_rejects_non_object_json():
             ApiResponse(response)
 
 
-def test_respond_with_error_uses_raw_body_when_present():
+def test_respond_with_error_uses_raw_body_when_present() -> None:
     """Check that _raw_body is used when present."""
-    with patch(
-        "lokalise.response_utils.errors.error_from_http"
-    ) as error_from_http:
+    with patch("lokalise.response.expert.expert.error_from_http") as error_from_http:
         error_from_http.side_effect = RuntimeError("boom")
 
         with pytest.raises(RuntimeError, match="boom"):

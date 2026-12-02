@@ -8,7 +8,7 @@ from typing import Any
 
 from lokalise.collections.files import FilesCollection
 from lokalise.models.queued_process import QueuedProcessModel
-from lokalise.response import ApiResponse
+from lokalise.response.expert import ApiResponse
 
 from ..mixins.endpoint_provider import EndpointProviderMixin
 
@@ -23,7 +23,7 @@ class FileMethods(EndpointProviderMixin):
         :param dict params: (optional) Pagination params
         :return: Collection of files
         """
-        raw_files = self.get_endpoint("files").all(parent_id=project_id, params=params)
+        raw_files = self.expert_endpoint("files").all(parent_id=project_id, params=params)
         return FilesCollection(raw_files)
 
     def upload_file(self, project_id: str, params: dict[str, Any]) -> QueuedProcessModel:
@@ -52,7 +52,9 @@ class FileMethods(EndpointProviderMixin):
         :param dict params: Download params
         :return: Queued process model
         """
-        raw_process = self.expert_endpoint("files").download_async(params=params, parent_id=project_id)
+        raw_process = self.expert_endpoint("files").download_async(
+            params=params, parent_id=project_id
+        )
         return QueuedProcessModel(raw_process)
 
     def delete_file(self, project_id: str, file_id: str | int) -> ApiResponse:
@@ -65,4 +67,4 @@ class FileMethods(EndpointProviderMixin):
         :return: Dictionary with project ID and "file_deleted" set to True
         :rtype dict:
         """
-        return self.get_endpoint("files").delete(parent_id=project_id, resource_id=file_id)
+        return self.expert_endpoint("files").delete(parent_id=project_id, resource_id=file_id)

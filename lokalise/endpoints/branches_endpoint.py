@@ -1,12 +1,14 @@
 """
 lokalise.endpoints.branches_endpoint
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 Module containing branches endpoint.
 """
 
+from lokalise.response.expert import ApiResponse
+
 from .. import request
 from .base_endpoint import BaseEndpoint
-from ..response import ApiResponse
 
 
 class BranchesEndpoint(BaseEndpoint):
@@ -15,7 +17,9 @@ class BranchesEndpoint(BaseEndpoint):
     PATH = "projects/$parent_id/branches/$resource_id"
 
     def merge(
-        self, params: dict[str, str | int] | None = None, **ids: str | int | None
+        self,
+        params: dict[str, str | int] | None = None,
+        **ids: str | int | None,
     ) -> ApiResponse:
         """Merges the specified branch into the target branch.
 
@@ -23,6 +27,5 @@ class BranchesEndpoint(BaseEndpoint):
         :param ids: Identifiers for path generation
         """
         path = self.path_with_params(**ids)
-        return ApiResponse(
-            request.post(self.client, path + "/merge", params)
-        )
+
+        return self._build_response(request.post(self.client, path + "/merge", params))

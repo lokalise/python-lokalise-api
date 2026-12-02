@@ -1,17 +1,15 @@
-
 """
 Tests for Expert API collections and pagination.
 """
 
-from typing import Any, cast
-from unittest.mock import Mock, patch
+from typing import Any
+from unittest.mock import Mock
 
 import pytest
-from requests import Response
-
 from lokalise.collections.expert_collection import ExpertCollection
 from lokalise.models.base_model import BaseModel
-from lokalise.response import ApiResponse
+from lokalise.response.expert import ApiResponse
+from requests import Response
 
 
 class DummyExpertCollection(ExpertCollection[BaseModel]):
@@ -29,8 +27,7 @@ def _response(
     raw.status_code = 200
     raw.headers = headers or {}
 
-    with patch("lokalise.response.raise_on_error"):
-        return ApiResponse(cast(Response, raw))
+    return ApiResponse(raw)
 
 
 def test_defaults_pagination_values_when_missing() -> None:
@@ -65,14 +62,16 @@ def test_extracts_pagination_from_headers() -> None:
 
 def test_extracts_common_attributes() -> None:
     collection = DummyExpertCollection(
-        _response({
-            "items": [],
-            "project_id": "project-id",
-            "user_id": 123,
-            "branch": "main",
-            "errors": ["something"],
-            "team_id": 456,
-        })
+        _response(
+            {
+                "items": [],
+                "project_id": "project-id",
+                "user_id": 123,
+                "branch": "main",
+                "errors": ["something"],
+                "team_id": 456,
+            }
+        )
     )
 
     assert collection.project_id == "project-id"

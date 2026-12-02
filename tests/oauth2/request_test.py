@@ -1,4 +1,3 @@
-
 """
 Tests for OAuth2 HTTP requests.
 """
@@ -6,9 +5,8 @@ Tests for OAuth2 HTTP requests.
 import json
 from unittest.mock import Mock, patch
 
-from requests import Response
-
 from lokalise.oauth2 import request as oauth_request
+from requests import Response
 
 
 def test_post_uses_shared_transport() -> None:

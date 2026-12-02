@@ -6,7 +6,6 @@ from lokalise.models.base_model import BaseModel
 
 TModel = TypeVar("TModel", bound=BaseModel)
 
-
 class BaseCollectionV1(CursorPaginationMixin, BaseCollection[TModel]):
     DATA_KEY: ClassVar[str]
 

@@ -4,9 +4,10 @@ lokalise.endpoints.projects_endpoint
 Module containing projects endpoint.
 """
 
+from lokalise.response.expert import ApiResponse
+
 from .. import request
 from .base_endpoint import BaseEndpoint
-from ..response import ApiResponse
 
 
 class ProjectsEndpoint(BaseEndpoint):
@@ -21,6 +22,4 @@ class ProjectsEndpoint(BaseEndpoint):
         :rtype dict:
         """
         path = self.path_with_params(**ids)
-        return ApiResponse(
-            request.put(self.client, path + "/empty")
-        )
+        return self._build_response(request.put(self.client, path + "/empty"))

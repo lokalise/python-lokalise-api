@@ -4,9 +4,10 @@ lokalise.endpoints.translation_statuses_endpoint
 Module containing translation statuses endpoint.
 """
 
+from lokalise.response.expert import ApiResponse
+
 from .. import request
 from .base_endpoint import BaseEndpoint
-from ..response import ApiResponse
 
 
 class TranslationStatusesEndpoint(BaseEndpoint):
@@ -22,6 +23,4 @@ class TranslationStatusesEndpoint(BaseEndpoint):
         :rtype dict:
         """
         path = self.path_with_params(**ids).strip("/")
-        return ApiResponse(
-            request.get(self.client, path + "/colors")
-        )
+        return self._build_response(request.get(self.client, path + "/colors"))

@@ -8,7 +8,8 @@ from typing import Any
 
 from lokalise.collections.team_users import TeamUsersCollection
 from lokalise.models.team_user import TeamUserModel
-from lokalise.response import ApiResponse
+from lokalise.response.expert import ApiResponse
+
 from ..mixins.endpoint_provider import EndpointProviderMixin
 
 
@@ -25,7 +26,7 @@ class TeamUserMethods(EndpointProviderMixin):
         :param dict params: (optional) Pagination parameters
         :return: Collection of team users
         """
-        raw_team_users = self.get_endpoint("team_users").all(params=params, parent_id=team_id)
+        raw_team_users = self.expert_endpoint("team_users").all(params=params, parent_id=team_id)
         return TeamUsersCollection(raw_team_users)
 
     def team_user(self, team_id: str | int, team_user_id: str | int) -> TeamUserModel:
@@ -37,7 +38,7 @@ class TeamUserMethods(EndpointProviderMixin):
         :type team_user_id: str or int
         :return: Team user model
         """
-        raw_team_user = self.get_endpoint("team_users").find(
+        raw_team_user = self.expert_endpoint("team_users").find(
             parent_id=team_id, resource_id=team_user_id
         )
         return TeamUserModel(raw_team_user)
@@ -57,7 +58,7 @@ class TeamUserMethods(EndpointProviderMixin):
         :param dict params: (optional) Team user parameters
         :return: Team user model
         """
-        raw_team_user = self.get_endpoint("team_users").update(
+        raw_team_user = self.expert_endpoint("team_users").update(
             params=params, parent_id=team_id, resource_id=team_user_id
         )
         return TeamUserModel(raw_team_user)
@@ -71,7 +72,7 @@ class TeamUserMethods(EndpointProviderMixin):
         :type team_user_id: str or int
         :return: Dict with the team ID and `team_user_deleted` set to True
         """
-        response = self.get_endpoint("team_users").delete(
+        response = self.expert_endpoint("team_users").delete(
             parent_id=team_id, resource_id=team_user_id
         )
         return response

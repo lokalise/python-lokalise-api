@@ -1,4 +1,3 @@
-
 """
 lokalise.client_vantage
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -6,12 +5,13 @@ This module contains the Lokalise Vantage API client definition.
 """
 
 from .base_client import BaseClient
+from .client_methods.vantage.content_units import ContentUnitMethods
 from .types import Number
 
 BASE_URL_VANTAGE = "https://api.lokalise.com/vantage/v1/"
 
 
-class ClientVantage(BaseClient):
+class ClientVantage(BaseClient, ContentUnitMethods):
     """Client used to send Lokalise Vantage API requests."""
 
     def __init__(

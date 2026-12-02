@@ -1,4 +1,3 @@
-
 """
 lokalise.request
 ~~~~~~~~~~~~~~~~
@@ -130,9 +129,7 @@ def options(
     has_body: bool = False,
 ) -> RequestOptions:
     """Build authentication headers and timeout options."""
-    headers = base_headers(
-        json_body=method != "GET" and has_body
-    )
+    headers = base_headers(json_body=method != "GET" and has_body)
 
     token = client.token
 
@@ -141,8 +138,7 @@ def options(
 
     headers[client.token_header] = token
 
-    if client.enable_compression:
-        headers["Accept-Encoding"] = "gzip,deflate"
+    headers["Accept-Encoding"] = "gzip, deflate" if client.enable_compression else "identity"
 
     return {
         "headers": headers,

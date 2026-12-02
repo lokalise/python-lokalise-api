@@ -1,16 +1,14 @@
-
 """
 Tests for HTTP request methods.
 """
 
 from unittest.mock import Mock, PropertyMock, patch
-from requests import Response
-import pytest
 
 import lokalise
-
+import pytest
 from lokalise.request import BASE_URL, get, options
 from lokalise.request_utils import path_to_endpoint
+from requests import Response
 
 
 def test_options_with_api_client():
@@ -26,7 +24,7 @@ def test_options_with_api_client():
 
     assert opts["headers"]["X-Api-Token"] == "123abc"
     assert "Authorization" not in opts["headers"]
-    assert opts["headers"]["Accept-Encoding"] == "gzip,deflate"
+    assert opts["headers"]["Accept-Encoding"] == "gzip, deflate"
     assert opts["timeout"] == (5, 3)
 
 
@@ -89,7 +87,7 @@ def test_options_with_oauth_api_client():
 
     assert opts["headers"]["Authorization"] == "Bearer 345xyz"
     assert "X-Api-Token" not in opts["headers"]
-    assert opts["headers"]["Accept-Encoding"] == "gzip,deflate"
+    assert opts["headers"]["Accept-Encoding"] == "gzip, deflate"
     assert opts["timeout"] == (5, 3)
 
 
@@ -115,6 +113,7 @@ def test_get_returns_raw_response() -> None:
     assert kwargs["params"] == {"page": 2}
     assert kwargs["headers"]["X-Api-Token"] == "123abc"
     assert kwargs["timeout"] is None
+
 
 def test_options_rejects_missing_token() -> None:
     """Check that request options cannot be built without an API token."""

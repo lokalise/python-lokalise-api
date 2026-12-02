@@ -4,11 +4,11 @@ lokalise.endpoints.team_user_groups_endpoint
 Module containing team user groups endpoint.
 """
 
+from lokalise.response.expert import ApiResponse
 from lokalise.utils import to_list
 
 from .. import request
 from .base_endpoint import BaseEndpoint
-from ..response import ApiResponse
 
 
 class TeamUserGroupsEndpoint(BaseEndpoint):
@@ -25,7 +25,7 @@ class TeamUserGroupsEndpoint(BaseEndpoint):
         :rtype dict:
         """
         path = self.path_with_params(**ids)
-        return ApiResponse(
+        return self._build_response(
             request.put(self.client, path + "/projects/add", {"projects": to_list(params)})
         )
 
@@ -38,10 +38,10 @@ class TeamUserGroupsEndpoint(BaseEndpoint):
         :rtype dict:
         """
         path = self.path_with_params(**ids)
-        return ApiResponse(
+        return self._build_response(
             request.put(self.client, path + "/projects/remove", {"projects": to_list(params)})
         )
-    
+
     def add_members(
         self,
         params: str | int | list[str | int],
@@ -50,14 +50,14 @@ class TeamUserGroupsEndpoint(BaseEndpoint):
         """Add members to the specified team user group."""
         path = self.path_with_params(**ids)
 
-        return ApiResponse(
+        return self._build_response(
             request.put(
                 self.client,
                 path + "/members/add",
                 {"users": to_list(params)},
             )
         )
-    
+
     def remove_members(
         self,
         params: str | int | list[str | int],
@@ -66,7 +66,7 @@ class TeamUserGroupsEndpoint(BaseEndpoint):
         """Remove members from the specified team user group."""
         path = self.path_with_params(**ids)
 
-        return ApiResponse(
+        return self._build_response(
             request.put(
                 self.client,
                 path + "/members/remove",

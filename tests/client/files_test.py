@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 
 import pytest
 from lokalise.client import Client
-from lokalise.response import ApiResponse
+from lokalise.response.expert import ApiResponse
 
 PROJECT_ID = "454087345e09f3e7e7eae3.57891254"
 

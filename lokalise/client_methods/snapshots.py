@@ -7,7 +7,7 @@ This module contains API client definition for snapshots.
 from lokalise.collections.snapshots import SnapshotsCollection
 from lokalise.models.project import ProjectModel
 from lokalise.models.snapshot import SnapshotModel
-from lokalise.response import ApiResponse
+from lokalise.response.expert import ApiResponse
 
 from ..mixins.endpoint_provider import EndpointProviderMixin
 
@@ -24,7 +24,7 @@ class SnapshotMethods(EndpointProviderMixin):
         :param dict params: (optional) Pagination params
         :return: Collection of snapshots
         """
-        raw_snapshots = self.get_endpoint("snapshots").all(params=params, parent_id=project_id)
+        raw_snapshots = self.expert_endpoint("snapshots").all(params=params, parent_id=project_id)
         return SnapshotsCollection(raw_snapshots)
 
     def create_snapshot(
@@ -36,7 +36,7 @@ class SnapshotMethods(EndpointProviderMixin):
         :param dict params: (optional) Request params
         :return: Snapshot model
         """
-        raw_snapshot = self.get_endpoint("snapshots").create(params=params, parent_id=project_id)
+        raw_snapshot = self.expert_endpoint("snapshots").create(params=params, parent_id=project_id)
         return SnapshotModel(raw_snapshot)
 
     def restore_snapshot(self, project_id: str, snapshot_id: str | int) -> ProjectModel:
@@ -47,7 +47,7 @@ class SnapshotMethods(EndpointProviderMixin):
         :type snapshot_id: int or str
         :return: Snapshot model
         """
-        new_project = self.get_endpoint("snapshots").create(
+        new_project = self.expert_endpoint("snapshots").create(
             parent_id=project_id, resource_id=snapshot_id
         )
         return ProjectModel(new_project)
@@ -59,7 +59,7 @@ class SnapshotMethods(EndpointProviderMixin):
         :param snapshot_id: ID of the snapshot to delete
         :return: Dictionary with project ID and "snapshot_deleted" set to True
         """
-        response = self.get_endpoint("snapshots").delete(
+        response = self.expert_endpoint("snapshots").delete(
             parent_id=project_id, resource_id=snapshot_id
         )
         return response

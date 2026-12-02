@@ -1,10 +1,9 @@
 from typing import Any, ClassVar
 
-from lokalise.response import ApiResponse
+from lokalise.mixins.expert_pagination import ExpertPaginationMixin
+from lokalise.response.expert import ApiResponse
 
 from .base_collection import BaseCollection, TModel
-from lokalise.mixins.expert_pagination import ExpertPaginationMixin
-
 
 class ExpertCollection(ExpertPaginationMixin, BaseCollection[TModel]):
     COMMON_ATTRS: ClassVar[tuple[str, ...]]

@@ -18,7 +18,7 @@ class TeamUserBillingDetailsMethods(EndpointProviderMixin):
         :param str team_id: ID of the team
         :return: Team users billing details model
         """
-        raw_details = self.get_endpoint("team_user_billing_details").find(parent_id=team_id)
+        raw_details = self.expert_endpoint("team_user_billing_details").find(parent_id=team_id)
         return TeamUsersBillingDetailsModel(raw_details)
 
     def create_team_user_billing_details(
@@ -30,7 +30,7 @@ class TeamUserBillingDetailsMethods(EndpointProviderMixin):
         :param dict params: Billing details parameters
         :return: Team users billing details model
         """
-        raw_details = self.get_endpoint("team_user_billing_details").create(
+        raw_details = self.expert_endpoint("team_user_billing_details").create(
             params=params, parent_id=team_id
         )
         return TeamUsersBillingDetailsModel(raw_details)
@@ -44,7 +44,7 @@ class TeamUserBillingDetailsMethods(EndpointProviderMixin):
         :param dict params: Billing details parameters
         :return: Team users billing details model
         """
-        raw_details = self.get_endpoint("team_user_billing_details").update(
+        raw_details = self.expert_endpoint("team_user_billing_details").update(
             params=params, parent_id=team_id
         )
         return TeamUsersBillingDetailsModel(raw_details)

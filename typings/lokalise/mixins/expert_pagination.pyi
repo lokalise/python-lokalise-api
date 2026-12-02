@@ -1,5 +1,4 @@
-from lokalise.response import ApiResponse
-
+from lokalise.response.expert import ApiResponse
 
 class ExpertPaginationMixin:
     total_count: int
@@ -9,7 +8,6 @@ class ExpertPaginationMixin:
     next_cursor: str | None
 
     def _load_pagination(self, response: ApiResponse) -> None: ...
-
     def is_last_page(self) -> bool: ...
     def is_first_page(self) -> bool: ...
     def has_next_page(self) -> bool: ...

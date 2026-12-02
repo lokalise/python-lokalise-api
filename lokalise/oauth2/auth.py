@@ -1,4 +1,3 @@
-
 """
 lokalise.oauth2.auth
 ~~~~~~~~~~~~~~~~~~~~
@@ -9,7 +8,7 @@ from collections.abc import Sequence
 from urllib.parse import urlencode
 
 from lokalise.request_utils import join_url
-from lokalise.response import ApiResponse
+from lokalise.response.expert import ApiResponse
 
 from .request import BASE_URL, post
 

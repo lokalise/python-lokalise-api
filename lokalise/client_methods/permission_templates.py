@@ -19,5 +19,5 @@ class PermissionTemplateMethods(EndpointProviderMixin):
         :type team_id: int or str
         :return: Collection of permission templates
         """
-        raw_templates = self.get_endpoint("permission_templates").all(parent_id=team_id)
+        raw_templates = self.expert_endpoint("permission_templates").all(parent_id=team_id)
         return PermissionTemplatesCollection(raw_templates)
