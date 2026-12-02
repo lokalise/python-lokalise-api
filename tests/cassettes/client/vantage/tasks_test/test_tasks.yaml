@@ -1,0 +1,64 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: GET
+    uri: https://api.lokalise.com/vantage/v1/teams/9ef160a0-d4c7-45f5-ab80-bc9e22e95b12/projects/019d29d9-de47-7a57-ac2d-53194197d213/tasks
+  response:
+    body:
+      string: '{"data":[{"id":"01a183e0-d198-7cda-adaf-3caba50aec6b","publicId":"RE-17","title":"vantage-ruby-96416bbdbb7d","type":"review","status":"created","description":null,"taskAssignments":[{"languageId":"019d29d9-de52-7ba2-87c6-b5355efd2aa7","assignees":[{"contributorId":"01655d20-5648-7d1e-8dd7-6206606b7818","type":"user"}],"progress":{"completedUnits":0,"totalUnits":2,"completedWords":0,"totalWords":8},"segments":[]}],"dueDate":"2026-11-02T23:59:59.000Z","createdAt":"2026-10-28T18:58:31.459Z","requestedBy":null},{"id":"01a183e0-d192-7f4d-9865-1cdc0d2b759a","publicId":"RE-16","title":"vantage-ruby-96416bbdbb7d","type":"review","status":"created","description":null,"taskAssignments":[{"languageId":"019d29d9-de52-7ba2-87c6-b5355efd2aa7","assignees":[{"contributorId":"01655d20-5648-7d1e-8dd7-6206606b7818","type":"user"}],"progress":{"completedUnits":0,"totalUnits":2,"completedWords":0,"totalWords":8},"segments":[]}],"dueDate":"2026-11-02T23:59:59.000Z","createdAt":"2026-10-28T18:58:31.453Z","requestedBy":null},{"id":"01a15477-a319-7c33-9ab0-78288c3f2c69","publicId":"RE-15","title":"vantage-test","type":"review","status":"created","description":null,"taskAssignments":[{"languageId":"019d29d9-de52-7ba2-87c6-b5355efd2aa7","assignees":[{"contributorId":"01655d20-5648-7d1e-8dd7-6206606b7818","type":"user"}],"progress":{"completedUnits":0,"totalUnits":2,"completedWords":0,"totalWords":9},"segments":[]}],"dueDate":"2026-10-24T23:59:59.000Z","createdAt":"2026-10-19T14:01:29.128Z","requestedBy":null},{"id":"01a15477-a318-75b5-b569-93c8e9ead1ff","publicId":"RE-14","title":"vantage-test","type":"review","status":"created","description":null,"taskAssignments":[{"languageId":"019d29d9-de52-7ba2-87c6-b5355efd2aa7","assignees":[{"contributorId":"01655d20-5648-7d1e-8dd7-6206606b7818","type":"user"}],"progress":{"completedUnits":0,"totalUnits":2,"completedWords":0,"totalWords":9},"segments":[]}],"dueDate":"2026-10-24T23:59:59.000Z","createdAt":"2026-10-19T14:01:29.124Z","requestedBy":null},{"id":"019efe61-65fc-7e82-94bd-0856e9211f1c","publicId":"RE-8","title":"alice","type":"review","status":"created","description":null,"taskAssignments":[{"languageId":"019d29d9-de52-7ba2-87c6-b5355efd2aa7","assignees":[{"contributorId":"01655d20-5648-7d1e-8dd7-6206606b7818","type":"user"}],"progress":{"completedUnits":0,"totalUnits":40,"completedWords":0,"totalWords":399},"segments":[]}],"dueDate":"2026-09-30T23:59:59.000Z","createdAt":"2026-06-25T10:44:16.519Z","requestedBy":null}],"meta":{"count":5,"cursor":"019efe61-65fc-7e82-94bd-0856e9211f1c","hasMore":true}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '2568'
+      Content-Type:
+      - application/json; charset=utf-8
+      access-control-allow-credentials:
+      - 'true'
+      access-control-expose-headers:
+      - Access-Control-Allow-Origin, Access-Control-Allow-Methods, Access-Control-Allow-Headers
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - f58f2fe0-357b-9f61-b564-33c4f6e28999
+      x-xss-protection:
+      - '0'
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -5,11 +5,14 @@ This module contains the Lokalise Vantage API client definition.
 """
 
 from lokalise.client_methods.vantage.content_units import ContentUnitMethods
+from lokalise.client_methods.vantage.project_items import ProjectItemMethods
 from lokalise.client_methods.vantage.project_languages import (
     ProjectLanguageMethods,
 )
 from lokalise.client_methods.vantage.projects import ProjectMethods
 from lokalise.client_methods.vantage.segments import SegmentMethods
+from lokalise.client_methods.vantage.tasks import TaskMethods
+from lokalise.client_methods.vantage.exports import ExportMethods
 
 from .base_client import BaseClient
 from .types import Number
@@ -18,7 +21,14 @@ BASE_URL_VANTAGE = "https://api.lokalise.com/vantage/v1/"
 
 
 class ClientVantage(
-    BaseClient, ContentUnitMethods, ProjectLanguageMethods, SegmentMethods, ProjectMethods
+    BaseClient,
+    ContentUnitMethods,
+    ExportMethods,
+    ProjectLanguageMethods,
+    ProjectItemMethods,
+    SegmentMethods,
+    ProjectMethods,
+    TaskMethods,
 ):
     """Client used to send Lokalise Vantage API requests."""
 

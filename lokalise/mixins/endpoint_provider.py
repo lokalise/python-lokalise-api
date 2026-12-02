@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     from lokalise.endpoints.team_user_groups_endpoint import TeamUserGroupsEndpoint
     from lokalise.endpoints.translation_statuses_endpoint import TranslationStatusesEndpoint
     from lokalise.endpoints.webhooks_endpoint import WebhooksEndpoint
+    from lokalise.endpoints.vantage.exports_endpoint import ExportsEndpoint
 
 
 class EndpointProviderMixin(Protocol):
@@ -69,6 +70,12 @@ class EndpointProviderMixin(Protocol):
             raise TypeError(f"Invalid Expert endpoint: {name}")
 
         return endpoint
+
+    @overload
+    def vantage_endpoint(self, name: Literal["exports"]) -> ExportsEndpoint: ...
+
+    @overload
+    def vantage_endpoint(self, name: str) -> BaseVantageEndpoint: ...
 
     def vantage_endpoint(self, name: str) -> BaseVantageEndpoint:
         """Load a Vantage API endpoint with specialized typing."""
