@@ -9,7 +9,7 @@ from typing import Any
 from lokalise.collections.translations import TranslationsCollection
 from lokalise.models.translation import TranslationModel
 
-from .endpoint_provider import EndpointProviderMixin
+from ..mixins.endpoint_provider import EndpointProviderMixin
 
 
 class TranslationMethods(EndpointProviderMixin):
@@ -24,7 +24,7 @@ class TranslationMethods(EndpointProviderMixin):
         :param dict params: (optional) Request parameters
         :return: Collection of translations
         """
-        raw_translations = self.get_endpoint("translations").all(
+        raw_translations = self.expert_endpoint("translations").all(
             params=params, parent_id=project_id
         )
         return TranslationsCollection(raw_translations)
@@ -43,7 +43,7 @@ class TranslationMethods(EndpointProviderMixin):
         :param dict params: (optional) Request parameters
         :return: Task model
         """
-        raw_translation = self.get_endpoint("translations").find(
+        raw_translation = self.expert_endpoint("translations").find(
             params, parent_id=project_id, resource_id=translation_id
         )
         return TranslationModel(raw_translation)
@@ -59,7 +59,7 @@ class TranslationMethods(EndpointProviderMixin):
         :param dict params: Translation parameters
         :return: Task model
         """
-        raw_translation = self.get_endpoint("translations").update(
+        raw_translation = self.expert_endpoint("translations").update(
             params=params, parent_id=project_id, resource_id=translation_id
         )
         return TranslationModel(raw_translation)

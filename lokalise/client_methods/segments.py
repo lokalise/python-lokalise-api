@@ -9,7 +9,7 @@ from typing import Any
 from lokalise.collections.segments import SegmentsCollection
 from lokalise.models.segment import SegmentModel
 
-from .endpoint_provider import EndpointProviderMixin
+from ..mixins.endpoint_provider import EndpointProviderMixin
 
 
 class SegmentMethods(EndpointProviderMixin):
@@ -31,7 +31,7 @@ class SegmentMethods(EndpointProviderMixin):
         :param dict params: (optional) Additional params
         :return: Collection of segments
         """
-        raw_segments = self.get_endpoint("segments").all(
+        raw_segments = self.expert_endpoint("segments").all(
             params=params, parent_id=project_id, resource_id=key_id, subresource_id=lang_iso
         )
         return SegmentsCollection(raw_segments)
@@ -55,7 +55,7 @@ class SegmentMethods(EndpointProviderMixin):
         :param dict params: (optional) Additional params
         :return: Segment model
         """
-        raw_segment = self.get_endpoint("segments").find(
+        raw_segment = self.expert_endpoint("segments").find(
             params=params,
             parent_id=project_id,
             resource_id=key_id,
@@ -82,7 +82,7 @@ class SegmentMethods(EndpointProviderMixin):
         :param dict params: New segment attributes
         :return: Segment model
         """
-        raw_segment = self.get_endpoint("segments").update(
+        raw_segment = self.expert_endpoint("segments").update(
             params=params,
             parent_id=project_id,
             resource_id=key_id,

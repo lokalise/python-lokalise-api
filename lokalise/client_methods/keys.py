@@ -8,8 +8,10 @@ from typing import Any
 
 from lokalise.collections.keys import KeysCollection
 from lokalise.models.key import KeyModel
+from lokalise.response.expert import ApiResponse
+from lokalise.types import JsonBody
 
-from .endpoint_provider import EndpointProviderMixin
+from ..mixins.endpoint_provider import EndpointProviderMixin
 
 
 class KeyMethods(EndpointProviderMixin):
@@ -22,12 +24,10 @@ class KeyMethods(EndpointProviderMixin):
         :param dict params: Request parameters
         :return: Collection of keys
         """
-        raw_keys = self.get_endpoint("keys").all(parent_id=project_id, params=params)
+        raw_keys = self.expert_endpoint("keys").all(parent_id=project_id, params=params)
         return KeysCollection(raw_keys)
 
-    def create_keys(
-        self, project_id: str, params: dict[str, Any] | list[dict[str, Any]]
-    ) -> KeysCollection:
+    def create_keys(self, project_id: str, params: JsonBody) -> KeysCollection:
         """Creates one or more keys inside the project
 
         :param str project_id: ID of the project
@@ -35,7 +35,7 @@ class KeyMethods(EndpointProviderMixin):
         :type params: list or dict
         :return: Keys collection
         """
-        raw_keys = self.get_endpoint("keys").create(
+        raw_keys = self.expert_endpoint("keys").create(
             params=params, wrapper_attr="keys", parent_id=project_id
         )
 
@@ -51,7 +51,7 @@ class KeyMethods(EndpointProviderMixin):
         :param dict params: Request parameters
         :return: Key model
         """
-        raw_key = self.get_endpoint("keys").find(
+        raw_key = self.expert_endpoint("keys").find(
             params=params, parent_id=project_id, resource_id=key_id
         )
         return KeyModel(raw_key)
@@ -66,47 +66,43 @@ class KeyMethods(EndpointProviderMixin):
         :param dict params: Request parameters
         :return: Key model
         """
-        raw_key = self.get_endpoint("keys").update(
+        raw_key = self.expert_endpoint("keys").update(
             params=params, parent_id=project_id, resource_id=key_id
         )
         return KeyModel(raw_key)
 
-    def update_keys(
-        self, project_id: str, params: list[dict[str, Any]] | dict[str, Any]
-    ) -> KeysCollection:
+    def update_keys(self, project_id: str, params: JsonBody) -> KeysCollection:
         """Updates translation keys in bulk.
 
         :param str project_id: ID of the project
         :param dict params: Key parameters
         :return: Key collection
         """
-        raw_keys = self.get_endpoint("keys").update(
+        raw_keys = self.expert_endpoint("keys").update(
             params=params, wrapper_attr="keys", parent_id=project_id
         )
         return KeysCollection(raw_keys)
 
-    def delete_key(self, project_id: str, key_id: str | int) -> dict[str, Any]:
+    def delete_key(self, project_id: str, key_id: str | int) -> ApiResponse:
         """Deletes a key.
 
         :param str project_id: ID of the project
         :param key_id: ID of the key to delete
         :type key_id: int or str
         :return: Dictionary with project ID and "key_removed" set to True
-        :rtype dict:
         """
-        response = self.get_endpoint("keys").delete(parent_id=project_id, resource_id=key_id)
+        response = self.expert_endpoint("keys").delete(parent_id=project_id, resource_id=key_id)
         return response
 
-    def delete_keys(self, project_id: str, key_ids: list[str | int]) -> dict[str, Any]:
+    def delete_keys(self, project_id: str, key_ids: list[str | int]) -> ApiResponse:
         """Deletes keys in bulk.
 
         :param str project_id: ID of the project
         :type key_id: int or str
         :param list key_ids: List of the key identifiers to delete
         :return: Dictionary with project ID and "keys_removed" set to True
-        :rtype dict:
         """
-        response = self.get_endpoint("keys").delete(
+        response = self.expert_endpoint("keys").delete(
             params=key_ids, wrapper_attr="keys", parent_id=project_id
         )
         return response

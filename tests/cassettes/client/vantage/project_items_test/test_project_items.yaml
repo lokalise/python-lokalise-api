@@ -1,0 +1,58 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: GET
+    uri: https://api.lokalise.com/vantage/v1/projects/019d29d9-de47-7a57-ac2d-53194197d213/items
+  response:
+    body:
+      string: '{"data":[{"id":"019d29da-3f21-dad8-0084-175d6fea47d2","projectId":"019d29d9-de47-7a57-ac2d-53194197d213","name":"alice.md","createdAt":"2026-03-26T11:14:22.114Z","updatedAt":"2026-03-26T11:14:22.496Z"},{"id":"019efe60-00ef-a7a1-c448-74e764fdbdea","projectId":"019d29d9-de47-7a57-ac2d-53194197d213","name":"alice.docx","createdAt":"2026-06-25T10:42:45.106Z","updatedAt":"2026-06-25T10:42:46.039Z"},{"id":"01a15477-1d74-0ae2-8df8-d51c191ef5c0","projectId":"019d29d9-de47-7a57-ac2d-53194197d213","name":"vantage-test.md","createdAt":"2026-10-19T14:00:54.902Z","updatedAt":"2026-10-19T14:00:55.212Z"},{"id":"01a15477-1da2-c3f6-14d6-0b0e236fbd61","projectId":"019d29d9-de47-7a57-ac2d-53194197d213","name":"vantage-test.html","createdAt":"2026-10-19T14:00:54.947Z","updatedAt":"2026-10-19T14:00:55.324Z"},{"id":"01a183e0-74b2-79e8-f793-3a8f9dfb7485","projectId":"019d29d9-de47-7a57-ac2d-53194197d213","name":"vantage-ruby-96416bbdbb7d.html","createdAt":"2026-10-28T18:58:07.667Z","updatedAt":"2026-10-28T18:58:07.984Z"},{"id":"01a183e0-751b-3e53-60fb-909788c404c2","projectId":"019d29d9-de47-7a57-ac2d-53194197d213","name":"vantage-ruby-96416bbdbb7d.md","createdAt":"2026-10-28T18:58:07.771Z","updatedAt":"2026-10-28T18:58:08.904Z"}],"meta":{"count":6,"cursor":"01a183e0-751b-3e53-60fb-909788c404c2","hasMore":false}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '1311'
+      Content-Type:
+      - application/json; charset=utf-8
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - b2687258-805d-92ba-8fc9-00e8efc29ea2
+      x-xss-protection:
+      - '0'
+    status:
+      code: 200
+      message: OK
+version: 1

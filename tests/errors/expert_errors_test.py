@@ -4,12 +4,15 @@ Tests for custom exceptions
 
 import lokalise
 import pytest
-from lokalise.errors import (
+from lokalise.errors.base import ClientError
+from lokalise.errors.expert import (
     APIError,
+    BadRequest,
     ClientHTTPError,
     NotFound,
     _as_int_maybe,  # pyright: ignore[reportPrivateUsage]
     _coalesce,  # pyright: ignore[reportPrivateUsage]
+    _json_loads_obj_or_none,  # pyright: ignore[reportPrivateUsage]
     _pick_details,  # pyright: ignore[reportPrivateUsage]
     error_from_http,
     parse_api_error,
@@ -23,17 +26,17 @@ def test_not_found(client: lokalise.Client) -> None:
     """Checks that the NotFound exception is raised when
     the resource cannot be found
     """
-    with pytest.raises(lokalise.errors.NotFound) as excinfo:
+    with pytest.raises(NotFound) as excinfo:
         client.project("123/invalid/")
 
     exc = excinfo.value
-    assert isinstance(exc, lokalise.errors.ClientHTTPError)
+    assert isinstance(exc, ClientHTTPError)
     assert exc.status_code == 404
     assert isinstance(exc.message, str)
     assert isinstance(exc.headers, dict)
     assert isinstance(exc.raw_text, str) or exc.raw_text is None
     assert exc.parsed is not None
-    assert isinstance(exc.parsed, lokalise.errors.APIError)
+    assert isinstance(exc.parsed, APIError)
     assert exc.parsed.status == 404
     assert isinstance(exc.parsed.message, str)
     assert isinstance(exc.parsed.reason, str)
@@ -46,7 +49,7 @@ def test_unknown_error(client: lokalise.Client) -> None:
     """Checks that the basic ClientError is raised for
     an unknown error code
     """
-    with pytest.raises(lokalise.errors.ClientError) as excinfo:
+    with pytest.raises(ClientError) as excinfo:
         client.project("very/invalid/path")
     assert excinfo.value.args[1] == 407
 
@@ -56,7 +59,7 @@ def test_no_error_key(client: lokalise.Client) -> None:
     """Checks that the error gets handled even if the `error`
     key is not found in the response
     """
-    with pytest.raises(lokalise.errors.ClientError) as excinfo:
+    with pytest.raises(ClientError) as excinfo:
         client.project("wrong/path")
     assert excinfo.value.args[1] == 404
 
@@ -67,7 +70,7 @@ def test_invalid_client():
     invalid token
     """
     invalid_client = lokalise.Client("invalid")
-    with pytest.raises(lokalise.errors.BadRequest) as excinfo:
+    with pytest.raises(BadRequest) as excinfo:
         invalid_client.projects()
 
     exc = excinfo.value
@@ -338,3 +341,35 @@ def test_as_int_maybe_returns_false_when_int_conversion_fails():
 def test_pick_details_returns_details_dict_as_is():
     """Checks that _pick_details returns details when it is already a dict"""
     assert _pick_details({"details": {"field": "name"}}) == {"field": "name"}
+
+
+def test_client_http_error_str_without_parsed() -> None:
+    exc = ClientHTTPError("Nope", 400)
+
+    assert exc.parsed is None
+    assert str(exc) == "400 Nope"
+
+
+def test_client_http_error_str_without_reason() -> None:
+    exc = ClientHTTPError(
+        "Nope",
+        400,
+        parsed=APIError(
+            status=400,
+            message="Nope",
+            reason="",
+            raw="{}",
+            code=123,
+            details=None,
+        ),
+    )
+
+    assert str(exc) == "400 Nope | code=123"
+
+
+@pytest.mark.parametrize(
+    "body",
+    ["[]", "[1, 2]", '"hello"', "123", "1.5", "true", "false", "null"],
+)
+def test_json_loads_obj_or_none_rejects_non_objects(body: str) -> None:
+    assert _json_loads_obj_or_none(body) is None

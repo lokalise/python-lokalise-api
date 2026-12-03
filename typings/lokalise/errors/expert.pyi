@@ -1,11 +1,11 @@
 from collections.abc import Mapping
 from typing import Any
 
+from .base import ClientError as ClientError
+
 JSONObject = dict[str, JSONValue]
 JSONList = list[JSONValue]
 JSONValue = str | int | float | bool | None | JSONObject | JSONList
-
-class ClientError(Exception): ...
 
 class APIError:
     status: int
@@ -68,6 +68,7 @@ def parse_api_error(slurp: bytes | bytearray | str, status: int) -> APIError: ..
 def _coalesce(*ss: str | None) -> str: ...
 def _as_int_maybe(v: Any) -> tuple[int, bool]: ...
 def _pick_details(obj: Mapping[str, JSONValue]) -> JSONObject: ...
+def _json_loads_obj_or_none(trimmed: str) -> JSONObject | None: ...
 
 __all__ = [
     "ClientError",

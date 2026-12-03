@@ -3,33 +3,50 @@
 Exception handling
 ==================
 
-`Learn more about error codes in the official doc <https://developers.lokalise.com/reference/api-errors>`_.
+The SDK provides a common base exception, ``lokalise.errors.base.ClientError``,
+as well as API-specific exceptions for handling errors returned by
+the Lokalise APIs.
 
-The plugin may raise the following exceptions:
+Expert API exceptions
+---------------------
 
-* ``lokalise.errors.ClientError`` - generic error.
-* ``lokalise.errors.BadRequest`` (400) - the provided request is incorrect, often due to missing a required parameter.
-* ``lokalise.errors.Unauthorized`` (401) - API token is incorrect.
-* ``lokalise.errors.Forbidden`` (403) - authenticated user does not have sufficient rights to perform the desired action.
-* ``lokalise.errors.NotFound`` (404) - the provided endpoint (resource) cannot be found.
-* ``lokalise.errors.MethodNowAllowed`` (405) - HTTP request with the provided verb is not supported by the endpoint.
-* ``lokalise.errors.NotAcceptable`` (406) - posted resource is malformed.
-* ``lokalise.errors.Conflict`` (409) - request conflicts with another request.
-* ``lokalise.errors.ContentTooLarge`` (413)
-* ``lokalise.errors.Locked`` (423) - your token is used simultaneously in multiple requests.
-* ``lokalise.errors.TooManyRequests`` (429) - too many requests hit the API too quickly (check the section below to learn more).
-* ``lokalise.errors.ServerError`` (500).
-* ``lokalise.errors.BadGateway`` (502).
-* ``lokalise.errors.ServiceUnavailable`` (503).
-* ``lokalise.errors.GatewayTimeout`` (504).
+Learn more about Expert API error codes in the
+`official documentation <https://developers.lokalise.com/reference/api-errors>`_.
 
-To handle an exception you would do the following:
+The Expert API client may raise the following exceptions:
+
+* ``lokalise.errors.expert.ClientHTTPError`` - base exception for Expert API HTTP errors. Also raised when no specific exception class is defined for the returned HTTP status code.
+* ``lokalise.errors.expert.BadRequest`` (400) - the request is invalid, often due to a missing or incorrect parameter.
+* ``lokalise.errors.expert.Unauthorized`` (401) - the API token is invalid or missing.
+* ``lokalise.errors.expert.Forbidden`` (403) - the authenticated user does not have sufficient permissions to perform the requested action.
+* ``lokalise.errors.expert.NotFound`` (404) - the requested endpoint or resource cannot be found.
+* ``lokalise.errors.expert.MethodNotAllowed`` (405) - the HTTP method is not supported by the endpoint.
+* ``lokalise.errors.expert.NotAcceptable`` (406) - the submitted resource is malformed.
+* ``lokalise.errors.expert.Conflict`` (409) - the request conflicts with another request.
+* ``lokalise.errors.expert.ContentTooLarge`` (413) - the request payload exceeds the allowed size.
+* ``lokalise.errors.expert.Locked`` (423) - the API token is being used simultaneously in multiple requests.
+* ``lokalise.errors.expert.TooManyRequests`` (429) - the API rate limit has been exceeded.
+* ``lokalise.errors.expert.ServerError`` (500) - an internal server error occurred.
+* ``lokalise.errors.expert.BadGateway`` (502) - an invalid response was received from an upstream server.
+* ``lokalise.errors.expert.ServiceUnavailable`` (503) - the service is temporarily unavailable.
+* ``lokalise.errors.expert.GatewayTimeout`` (504) - an upstream server did not respond in time.
+
+All Expert API HTTP exceptions inherit from ``ClientHTTPError``,
+which in turn inherits from ``ClientError``.
+
+Handling Expert API exceptions
+------------------------------
+
+Import the corresponding exception class from ``lokalise.errors.expert``
+to handle a specific Expert API error:
 
 .. code-block:: python
 
+    from lokalise.errors.expert import BadRequest
+
     try:
         project = client.project("invalid")
-    except errors.BadRequest as e:
+    except BadRequest as e:
         print("=== Lokalise API Error ===")
         print("Type:", type(e).__name__)
         print("Status code:", e.status_code)
@@ -45,7 +62,38 @@ To handle an exception you would do the following:
             print("Parsed code:", e.parsed.code)
             print("Parsed details:", e.parsed.details)
 
-Rate limits
------------
+To handle any Expert API HTTP error regardless of its status code,
+catch ``ClientHTTPError`` instead:
 
-Access to all endpoints is limited to 6 requests per second from 14 September, 2021. This limit is applied per API token and per IP address. If you exceed the limit, a 429 HTTP status code will be returned and the corresponding exception will be raised that you should handle properly. To handle such errors, we recommend an exponential backoff mechanism with a limited number of retries.
+.. code-block:: python
+
+    from lokalise.errors.expert import ClientHTTPError
+
+    try:
+        project = client.project("invalid")
+    except ClientHTTPError as e:
+        print(e.status_code, e.message)
+
+To catch any SDK-specific exception, regardless of the API being used,
+catch the common base exception:
+
+.. code-block:: python
+
+    from lokalise.errors.base import ClientError
+
+    try:
+        project = client.project("invalid")
+    except ClientError as e:
+        print(e)
+
+Expert API rate limits
+----------------------
+
+Access to Expert API endpoints is limited to 6 requests per second.
+This limit is applied per API token and per IP address.
+
+If you exceed the rate limit, the API returns an HTTP 429 status code,
+and the SDK raises a ``lokalise.errors.expert.TooManyRequests`` exception.
+
+When retrying rate-limited requests, we recommend using an exponential
+backoff mechanism with a limited number of retries.

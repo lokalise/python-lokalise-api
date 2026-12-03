@@ -8,7 +8,7 @@ from typing import Any
 
 from lokalise.models.jwt import JwtModel
 
-from .endpoint_provider import EndpointProviderMixin
+from ..mixins.endpoint_provider import EndpointProviderMixin
 
 
 class JwtMethods(EndpointProviderMixin):
@@ -22,5 +22,5 @@ class JwtMethods(EndpointProviderMixin):
         if params is None:
             params = {"service": "ota"}
 
-        raw_jwt = self.get_endpoint("jwt").create(parent_id=project_id, params=params)
+        raw_jwt = self.expert_endpoint("jwt").create(parent_id=project_id, params=params)
         return JwtModel(raw_jwt)

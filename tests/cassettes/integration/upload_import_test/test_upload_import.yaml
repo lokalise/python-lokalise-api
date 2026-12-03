@@ -1,0 +1,512 @@
+interactions:
+- request:
+    body: '{"uploads": [{"fileName": "vantage-python-sdk-test.md", "mimeType": "text/markdown",
+      "size": 47, "checksum": "4c2afcc0e8a5540c6f22a4fce5a97dec"}, {"fileName": "vantage-python-sdk-test.html",
+      "mimeType": "text/html", "size": 99, "checksum": "079ab4dc7189e9bb18cb89524b20952c"}]}'
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '277'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: POST
+    uri: https://api.lokalise.com/vantage/v1/projects/019d29d9-de47-7a57-ac2d-53194197d213/uploads
+  response:
+    body:
+      string: '{"data": {"batchId": "01a23bac-b669-cb9f-5ffd-8fcf73c9d570", "uploads":
+        [{"fileName": "vantage-python-sdk-test.md", "uploadId": "01a23bac-b670-d203-048d-e296950524e1",
+        "status": "UPLOADING", "upload": {"url": "https://s3-upload.invalid/", "fields":
+        {"Content-MD5": "TCr8wOilVAxvIqT85al97A==", "bucket": "FILTERED", "X-Amz-Algorithm":
+        "FILTERED", "X-Amz-Credential": "FILTERED", "X-Amz-Date": "FILTERED", "X-Amz-Security-Token":
+        "FILTERED", "key": "FILTERED", "Policy": "FILTERED", "X-Amz-Signature": "FILTERED"},
+        "expiresAt": "2026-12-03T11:36:44.000Z"}}, {"fileName": "vantage-python-sdk-test.html",
+        "uploadId": "01a23bac-b6a5-b7e7-c445-9409885807ce", "status": "UPLOADING",
+        "upload": {"url": "https://s3-upload.invalid/", "fields": {"Content-MD5":
+        "B5q03HGJ6bsYy4lSSyCVLA==", "bucket": "FILTERED", "X-Amz-Algorithm": "FILTERED",
+        "X-Amz-Credential": "FILTERED", "X-Amz-Date": "FILTERED", "X-Amz-Security-Token":
+        "FILTERED", "key": "FILTERED", "Policy": "FILTERED", "X-Amz-Signature": "FILTERED"},
+        "expiresAt": "2026-12-03T11:36:44.000Z"}}]}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '1042'
+      Content-Type:
+      - application/json; charset=utf-8
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - 7ff46496-49e0-9858-aeb9-341f81359ff0
+      x-xss-protection:
+      - '0'
+    status:
+      code: 201
+      message: Created
+- request:
+    body: FILTERED_S3_MULTIPART
+    headers:
+      Content-Length:
+      - '21'
+      Content-Type:
+      - application/octet-stream
+    method: POST
+    uri: https://s3-upload.invalid/
+  response:
+    body:
+      string: ''
+    headers:
+      Content-Length:
+      - '0'
+    status:
+      code: 204
+      message: No Content
+- request:
+    body: FILTERED_S3_MULTIPART
+    headers:
+      Content-Length:
+      - '21'
+      Content-Type:
+      - application/octet-stream
+    method: POST
+    uri: https://s3-upload.invalid/
+  response:
+    body:
+      string: ''
+    headers:
+      Content-Length:
+      - '0'
+    status:
+      code: 204
+      message: No Content
+- request:
+    body: '{"batchId": "01a23bac-b669-cb9f-5ffd-8fcf73c9d570"}'
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '51'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: POST
+    uri: https://api.lokalise.com/vantage/v1/projects/019d29d9-de47-7a57-ac2d-53194197d213/uploads/actions/complete
+  response:
+    body:
+      string: 'null'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '4'
+      Content-Type:
+      - application/json; charset=utf-8
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - 1efb6e64-cc5d-94c9-a182-58ebb9ebc26a
+      x-xss-protection:
+      - '0'
+    status:
+      code: 202
+      message: Accepted
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: GET
+    uri: https://api.lokalise.com/vantage/v1/projects/019d29d9-de47-7a57-ac2d-53194197d213/uploads?filter-batch-id=01a23bac-b669-cb9f-5ffd-8fcf73c9d570
+  response:
+    body:
+      string: '{"data":[{"uploadId":"01a23bac-b6a5-b7e7-c445-9409885807ce","batchId":"01a23bac-b669-cb9f-5ffd-8fcf73c9d570","fileName":"vantage-python-sdk-test.html","size":99,"createdAt":"2026-12-03T11:31:44.423Z","status":"UPLOADING"},{"uploadId":"01a23bac-b670-d203-048d-e296950524e1","batchId":"01a23bac-b669-cb9f-5ffd-8fcf73c9d570","fileName":"vantage-python-sdk-test.md","size":47,"createdAt":"2026-12-03T11:31:44.369Z","status":"UPLOADING"}],"meta":{"count":2,"cursor":"01a23bac-b670-d203-048d-e296950524e1","hasMore":false}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '517'
+      Content-Type:
+      - application/json; charset=utf-8
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - 3a4df7d6-eb5c-9c66-a77b-5b21f0944adc
+      x-xss-protection:
+      - '0'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: GET
+    uri: https://api.lokalise.com/vantage/v1/projects/019d29d9-de47-7a57-ac2d-53194197d213/uploads?filter-batch-id=01a23bac-b669-cb9f-5ffd-8fcf73c9d570
+  response:
+    body:
+      string: '{"data":[{"uploadId":"01a23bac-b6a5-b7e7-c445-9409885807ce","batchId":"01a23bac-b669-cb9f-5ffd-8fcf73c9d570","fileName":"vantage-python-sdk-test.html","size":99,"createdAt":"2026-12-03T11:31:44.423Z","status":"UPLOADED","wordCount":8,"locale":"en"},{"uploadId":"01a23bac-b670-d203-048d-e296950524e1","batchId":"01a23bac-b669-cb9f-5ffd-8fcf73c9d570","fileName":"vantage-python-sdk-test.md","size":47,"createdAt":"2026-12-03T11:31:44.369Z","status":"UPLOADED","wordCount":8,"locale":"en"}],"meta":{"count":2,"cursor":"01a23bac-b670-d203-048d-e296950524e1","hasMore":false}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '571'
+      Content-Type:
+      - application/json; charset=utf-8
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - 6670387f-44f2-9101-a98a-2b6d28cbf84c
+      x-xss-protection:
+      - '0'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"batchId": "01a23bac-b669-cb9f-5ffd-8fcf73c9d570"}'
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '51'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: POST
+    uri: https://api.lokalise.com/vantage/v1/projects/019d29d9-de47-7a57-ac2d-53194197d213/imports
+  response:
+    body:
+      string: '{"data":{"importId":"01a23bac-cc42-a8bb-5fcd-d697e6e703f5"}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '60'
+      Content-Type:
+      - application/json; charset=utf-8
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - a70e6078-af52-93b4-b941-824d18233112
+      x-xss-protection:
+      - '0'
+    status:
+      code: 202
+      message: Accepted
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: GET
+    uri: https://api.lokalise.com/vantage/v1/projects/019d29d9-de47-7a57-ac2d-53194197d213/uploads?filter-batch-id=01a23bac-b669-cb9f-5ffd-8fcf73c9d570
+  response:
+    body:
+      string: '{"data":[{"uploadId":"01a23bac-b6a5-b7e7-c445-9409885807ce","batchId":"01a23bac-b669-cb9f-5ffd-8fcf73c9d570","fileName":"vantage-python-sdk-test.html","size":99,"createdAt":"2026-12-03T11:31:44.423Z","status":"IMPORTING","wordCount":8,"locale":"en"},{"uploadId":"01a23bac-b670-d203-048d-e296950524e1","batchId":"01a23bac-b669-cb9f-5ffd-8fcf73c9d570","fileName":"vantage-python-sdk-test.md","size":47,"createdAt":"2026-12-03T11:31:44.369Z","status":"IMPORTING","wordCount":8,"locale":"en"}],"meta":{"count":2,"cursor":"01a23bac-b670-d203-048d-e296950524e1","hasMore":false}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '573'
+      Content-Type:
+      - application/json; charset=utf-8
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - eca30200-5ed2-9376-b996-6d221d8cdc3b
+      x-xss-protection:
+      - '0'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: GET
+    uri: https://api.lokalise.com/vantage/v1/projects/019d29d9-de47-7a57-ac2d-53194197d213/uploads?filter-batch-id=01a23bac-b669-cb9f-5ffd-8fcf73c9d570
+  response:
+    body:
+      string: '{"data":[{"uploadId":"01a23bac-b6a5-b7e7-c445-9409885807ce","batchId":"01a23bac-b669-cb9f-5ffd-8fcf73c9d570","fileName":"vantage-python-sdk-test.html","size":99,"createdAt":"2026-12-03T11:31:44.423Z","status":"IMPORTED","wordCount":8,"locale":"en","itemId":"01a23bac-cee9-70e2-85e1-7eed61da3f05"},{"uploadId":"01a23bac-b670-d203-048d-e296950524e1","batchId":"01a23bac-b669-cb9f-5ffd-8fcf73c9d570","fileName":"vantage-python-sdk-test.md","size":47,"createdAt":"2026-12-03T11:31:44.369Z","status":"IMPORTED","wordCount":8,"locale":"en","itemId":"01a23bac-ce92-7866-afb1-e228f2f73a86"}],"meta":{"count":2,"cursor":"01a23bac-b670-d203-048d-e296950524e1","hasMore":false}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '667'
+      Content-Type:
+      - application/json; charset=utf-8
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - 0a3e7cac-7676-9f68-891c-fe7847a5c844
+      x-xss-protection:
+      - '0'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: GET
+    uri: https://api.lokalise.com/vantage/v1/projects/019d29d9-de47-7a57-ac2d-53194197d213/translation-statuses/01a23bac-cc42-a8bb-5fcd-d697e6e703f5
+  response:
+    body:
+      string: '{"data":{"projectId":"019d29d9-de47-7a57-ac2d-53194197d213","importId":"01a23bac-cc42-a8bb-5fcd-d697e6e703f5","status":"TRANSLATING","languages":[{"languageId":"019d29d9-de52-7ba2-87c6-b5355efd2aa7","locale":"fr","status":"TRANSLATING"}]}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '239'
+      Content-Type:
+      - application/json; charset=utf-8
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - 1bd6db6c-004d-9b61-be50-0e67b91999e8
+      x-xss-protection:
+      - '0'
+    status:
+      code: 200
+      message: OK
+version: 1

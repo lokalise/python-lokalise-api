@@ -2,9 +2,9 @@
 Tests for the GlossaryTerms endpoint.
 """
 
-import lokalise
 import pytest
 from lokalise.client import Client
+from lokalise.errors.base import ClientError
 
 PROJECT_ID = "6504960967ab53d45e0ed7.15877499"
 GLOSSARY_TERM_ID = 5319746
@@ -90,7 +90,7 @@ def test_create_glossary_terms(client: Client) -> None:
 def test_create_glossary_terms_error(client: Client) -> None:
     """Tests creation of glossary terms with error"""
 
-    with pytest.raises(lokalise.errors.ClientError) as excinfo:
+    with pytest.raises(ClientError) as excinfo:
         client.create_glossary_terms(
             PROJECT_ID,
             [

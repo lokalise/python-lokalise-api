@@ -8,8 +8,9 @@ from typing import Any
 
 from lokalise.collections.team_user_groups import TeamUserGroupsCollection
 from lokalise.models.team_user_group import TeamUserGroupModel
+from lokalise.response.expert import ApiResponse
 
-from .endpoint_provider import EndpointProviderMixin
+from ..mixins.endpoint_provider import EndpointProviderMixin
 
 
 class TeamUserGroupMethods(EndpointProviderMixin):
@@ -25,7 +26,7 @@ class TeamUserGroupMethods(EndpointProviderMixin):
         :param dict params: (optional) Pagination parameters
         :return: Collection of team user groups
         """
-        raw_groups = self.get_endpoint("team_user_groups").all(params=params, parent_id=team_id)
+        raw_groups = self.expert_endpoint("team_user_groups").all(params=params, parent_id=team_id)
         return TeamUserGroupsCollection(raw_groups)
 
     def team_user_group(
@@ -39,7 +40,7 @@ class TeamUserGroupMethods(EndpointProviderMixin):
         :type team_user_group_id: str or int
         :return: Team user group model
         """
-        raw_group = self.get_endpoint("team_user_groups").find(
+        raw_group = self.expert_endpoint("team_user_groups").find(
             parent_id=team_id, resource_id=team_user_group_id
         )
         return TeamUserGroupModel(raw_group)
@@ -54,7 +55,9 @@ class TeamUserGroupMethods(EndpointProviderMixin):
         :param dict params: Team user group parameters
         :return: Team user group model
         """
-        raw_group = self.get_endpoint("team_user_groups").create(params=params, parent_id=team_id)
+        raw_group = self.expert_endpoint("team_user_groups").create(
+            params=params, parent_id=team_id
+        )
         return TeamUserGroupModel(raw_group)
 
     def update_team_user_group(
@@ -69,14 +72,14 @@ class TeamUserGroupMethods(EndpointProviderMixin):
         :param dict params: Team user group parameters
         :return: Team user group model
         """
-        raw_group = self.get_endpoint("team_user_groups").update(
+        raw_group = self.expert_endpoint("team_user_groups").update(
             params=params, parent_id=team_id, resource_id=team_user_group_id
         )
         return TeamUserGroupModel(raw_group)
 
     def delete_team_user_group(
         self, team_id: str | int, team_user_group_id: str | int
-    ) -> dict[str, Any]:
+    ) -> ApiResponse:
         """Deletes a team user group.
 
         :param team_id: ID of the team
@@ -85,7 +88,7 @@ class TeamUserGroupMethods(EndpointProviderMixin):
         :type team_user_group_id: str or int
         :return: Dict with team ID and `group_deleted` set to True
         """
-        response = self.get_endpoint("team_user_groups").delete(
+        response = self.expert_endpoint("team_user_groups").delete(
             parent_id=team_id, resource_id=team_user_group_id
         )
         return response
@@ -106,7 +109,7 @@ class TeamUserGroupMethods(EndpointProviderMixin):
         :type params: list or str
         :return: Team user group model
         """
-        raw_group = self.get_endpoint("team_user_groups").add_projects(
+        raw_group = self.expert_endpoint("team_user_groups").add_projects(
             params=params, parent_id=team_id, resource_id=team_user_group_id
         )
         return TeamUserGroupModel(raw_group)
@@ -127,7 +130,7 @@ class TeamUserGroupMethods(EndpointProviderMixin):
         :type params: list or str
         :return: Team user group model
         """
-        raw_group = self.get_endpoint("team_user_groups").remove_projects(
+        raw_group = self.expert_endpoint("team_user_groups").remove_projects(
             params=params, parent_id=team_id, resource_id=team_user_group_id
         )
         return TeamUserGroupModel(raw_group)
@@ -148,7 +151,7 @@ class TeamUserGroupMethods(EndpointProviderMixin):
         :type params: list or str
         :return: Team user group model
         """
-        raw_group = self.get_endpoint("team_user_groups").add_members(
+        raw_group = self.expert_endpoint("team_user_groups").add_members(
             params=params, parent_id=team_id, resource_id=team_user_group_id
         )
         return TeamUserGroupModel(raw_group)
@@ -169,7 +172,7 @@ class TeamUserGroupMethods(EndpointProviderMixin):
         :type params: list or str
         :return: Team user group model
         """
-        raw_group = self.get_endpoint("team_user_groups").remove_members(
+        raw_group = self.expert_endpoint("team_user_groups").remove_members(
             params=params, parent_id=team_id, resource_id=team_user_group_id
         )
         return TeamUserGroupModel(raw_group)

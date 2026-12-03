@@ -4,12 +4,11 @@ lokalise.client_methods.branches
 This module contains API client definition for branches.
 """
 
-from typing import Any
-
 from lokalise.collections.branches import BranchesCollection
 from lokalise.models.branch import BranchModel
+from lokalise.response.expert import ApiResponse
 
-from .endpoint_provider import EndpointProviderMixin
+from ..mixins.endpoint_provider import EndpointProviderMixin
 
 
 class BranchMethods(EndpointProviderMixin):
@@ -24,7 +23,7 @@ class BranchMethods(EndpointProviderMixin):
         :param dict params: (optional) Pagination params
         :return: Collection of branches
         """
-        raw_branches = self.get_endpoint("branches").all(parent_id=project_id, params=params)
+        raw_branches = self.expert_endpoint("branches").all(parent_id=project_id, params=params)
         return BranchesCollection(raw_branches)
 
     def branch(self, project_id: str, branch_id: str | int) -> BranchModel:
@@ -35,7 +34,9 @@ class BranchMethods(EndpointProviderMixin):
         :type branch_id: int or str
         :return: Branch model
         """
-        raw_branch = self.get_endpoint("branches").find(parent_id=project_id, resource_id=branch_id)
+        raw_branch = self.expert_endpoint("branches").find(
+            parent_id=project_id, resource_id=branch_id
+        )
         return BranchModel(raw_branch)
 
     def create_branch(self, project_id: str, params: dict[str, str]) -> BranchModel:
@@ -45,7 +46,7 @@ class BranchMethods(EndpointProviderMixin):
         :param dict params: Branch parameters
         :return: Branch model
         """
-        raw_branch = self.get_endpoint("branches").create(params=params, parent_id=project_id)
+        raw_branch = self.expert_endpoint("branches").create(params=params, parent_id=project_id)
 
         return BranchModel(raw_branch)
 
@@ -60,21 +61,22 @@ class BranchMethods(EndpointProviderMixin):
         :param dict params: Update parameters
         :return: Branch model
         """
-        raw_branch = self.get_endpoint("branches").update(
+        raw_branch = self.expert_endpoint("branches").update(
             params=params, parent_id=project_id, resource_id=branch_id
         )
         return BranchModel(raw_branch)
 
-    def delete_branch(self, project_id: str, branch_id: str | int) -> dict[str, Any]:
+    def delete_branch(self, project_id: str, branch_id: str | int) -> ApiResponse:
         """Deletes a branch.
 
         :param str project_id: ID of the project
         :param branch_id: ID of the branch to delete
         :type branch_id: int or str
         :return: Dictionary with project ID and "branch_deleted" set to True
-        :rtype dict:
         """
-        response = self.get_endpoint("branches").delete(parent_id=project_id, resource_id=branch_id)
+        response = self.expert_endpoint("branches").delete(
+            parent_id=project_id, resource_id=branch_id
+        )
         return response
 
     def merge_branch(
@@ -82,19 +84,15 @@ class BranchMethods(EndpointProviderMixin):
         project_id: str,
         branch_id: str | int,
         params: dict[str, str | int] | None = None,
-    ) -> dict[str, Any]:
-        """Merges a branch.
-
-        :param str project_id: ID of the project
-        :param branch_id: ID of the source branch
-        :type branch_id: int or str
-        :param dict params: Merge parameters
-        :return: Dictionary with project ID, "branch_merged" set to True, and branches info
-        :rtype dict:
-        """
-        response = self.get_endpoint("branches").merge(
-            params=params, parent_id=project_id, resource_id=branch_id
+    ) -> ApiResponse:
+        """Merge the specified branch into the target branch."""
+        response = self.expert_endpoint("branches").merge(
+            params=params,
+            parent_id=project_id,
+            resource_id=branch_id,
         )
+
         response["branch"] = BranchModel(response["branch"])
         response["target_branch"] = BranchModel(response["target_branch"])
+
         return response

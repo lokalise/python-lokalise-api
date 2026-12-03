@@ -7,7 +7,7 @@ This module contains API client definition for teams.
 from lokalise.collections.teams import TeamsCollection
 from lokalise.models.team import TeamModel
 
-from .endpoint_provider import EndpointProviderMixin
+from ..mixins.endpoint_provider import EndpointProviderMixin
 
 
 class TeamMethods(EndpointProviderMixin):
@@ -20,7 +20,7 @@ class TeamMethods(EndpointProviderMixin):
         :param dict params: (optional) Pagination params
         :return: Collection of teams
         """
-        raw_teams = self.get_endpoint("teams").all(params=params)
+        raw_teams = self.expert_endpoint("teams").all(params=params)
         return TeamsCollection(raw_teams)
 
     def team(self, team_id: str | int) -> TeamModel:
@@ -30,5 +30,5 @@ class TeamMethods(EndpointProviderMixin):
         :type team_id: int or str
         :return: Team model
         """
-        raw_project = self.get_endpoint("teams").find(parent_id=team_id)
+        raw_project = self.expert_endpoint("teams").find(parent_id=team_id)
         return TeamModel(raw_project)

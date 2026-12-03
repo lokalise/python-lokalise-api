@@ -1,0 +1,64 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: GET
+    uri: https://api.lokalise.com/vantage/v1/projects/019d29d9-de47-7a57-ac2d-53194197d213
+  response:
+    body:
+      string: '{"data":{"projectId":"019d29d9-de47-7a57-ac2d-53194197d213","teamId":"9ef160a0-d4c7-45f5-ab80-bc9e22e95b12","name":"Alice","description":"","baseLanguage":{"languageId":"019d29d9-de52-7ba2-87c6-b5355ebf9c72","locale":"en"},"targetLanguages":[{"languageId":"019d29d9-de52-7ba2-87c6-b5355efd2aa7","locale":"fr"}],"translationSettings":{"workflowType":"AI_HUMAN_REVIEW","reviewThreshold":"FULL_REVIEW","reviewTurnaroundDays":5},"contentSourceType":"file","contentSourceName":null,"projectType":"marketing"}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '504'
+      Content-Type:
+      - application/json; charset=utf-8
+      access-control-allow-credentials:
+      - 'true'
+      access-control-expose-headers:
+      - Access-Control-Allow-Origin, Access-Control-Allow-Methods, Access-Control-Allow-Headers
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - a967c99e-d008-964d-ac0a-db1430f57aa4
+      x-xss-protection:
+      - '0'
+    status:
+      code: 200
+      message: OK
+version: 1

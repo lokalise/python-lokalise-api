@@ -1,7 +1,7 @@
 """
-lokalise.errors
-~~~~~~~~~~~~~~~
-Defines custom exception classes.
+lokalise.errors.expert
+~~~~~~~~~~~~~~~~~~~~~~
+Defines exception classes for the Expert API.
 """
 
 import json
@@ -9,13 +9,11 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any, Union, cast
 
+from .base import ClientError
+
 JSONValue = Union[str, int, float, bool, None, "JSONObject", "JSONList"]
 JSONList = list[JSONValue]
 JSONObject = dict[str, JSONValue]
-
-
-class ClientError(Exception):
-    """Base SDK error."""
 
 
 class ClientHTTPError(ClientError):

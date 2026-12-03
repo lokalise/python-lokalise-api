@@ -3,11 +3,17 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-Lokalise API v2 Python interface
-================================
+Lokalise Python SDK
+===================
 
-Official `Lokalise APIv2 <https://developers.lokalise.com/reference/lokalise-rest-api>`_ Python
-interface that represents returned data as Python objects.
+The official Python SDK for the Lokalise APIs.
+The SDK supports both Lokalise Expert and Lokalise Vantage
+through separate client classes.
+
+* Use ``lokalise.Client`` to work with the Expert API.
+* Use ``lokalise.ClientV1`` to access Expert API v1 endpoints.
+* Use ``lokalise.OAuthClient`` for Expert API requests using OAuth 2.
+* Use ``lokalise.ClientVantage`` to work with the Vantage API.
 
 .. code-block:: python
 
@@ -36,8 +42,8 @@ You can also use `OAuth 2 tokens <https://python-lokalise-api.readthedocs.io/en/
   project = client.project('123.abc')
 
 
-Usage
------
+Expert API
+----------
 
 .. toctree::
   :maxdepth: 2
@@ -69,6 +75,25 @@ Usage
   api/translation_providers
   api/translation_statuses
   api/webhooks
+
+Vantage API
+-----------
+
+.. toctree::
+  :maxdepth: 2
+
+  vantage/getting_started
+  vantage/content_units
+  vantage/exports
+  vantage/imports
+  vantage/project_items
+  vantage/project_languages
+  vantage/projects
+  vantage/segments
+  vantage/tasks
+  vantage/translation_statuses
+  vantage/uploads
+  vantage/uploads_and_imports
 
 Additional information
 ----------------------

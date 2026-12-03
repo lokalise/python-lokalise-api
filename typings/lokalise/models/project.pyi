@@ -3,7 +3,7 @@ from typing import Any
 from lokalise.models.base_model import BaseModel
 
 class ProjectModel(BaseModel):
-    project_id: str
+    project_id: str | None
     project_type: str
     uuid: str | None
     name: str
@@ -12,7 +12,7 @@ class ProjectModel(BaseModel):
     created_at_timestamp: int
     created_by: int
     created_by_email: str
-    team_id: int
+    team_id: int | None
     team_uuid: str
     base_language_id: int
     base_language_iso: str

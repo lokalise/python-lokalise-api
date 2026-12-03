@@ -4,12 +4,11 @@ lokalise.client_methods.comments
 This module contains API client definition for comments.
 """
 
-from typing import Any
-
 from lokalise.collections.comments import CommentsCollection
 from lokalise.models.comment import CommentModel
+from lokalise.response.expert import ApiResponse
 
-from .endpoint_provider import EndpointProviderMixin
+from ..mixins.endpoint_provider import EndpointProviderMixin
 
 
 class CommentMethods(EndpointProviderMixin):
@@ -24,7 +23,7 @@ class CommentMethods(EndpointProviderMixin):
         :param dict params: (optional) Pagination params
         :return: Collection of comments
         """
-        raw_comments = self.get_endpoint("project_comments").all(
+        raw_comments = self.expert_endpoint("project_comments").all(
             parent_id=project_id, params=params
         )
         return CommentsCollection(raw_comments)
@@ -43,7 +42,7 @@ class CommentMethods(EndpointProviderMixin):
         :param dict params: (optional) Pagination params
         :return: Collection of comments
         """
-        raw_comments = self.get_endpoint("key_comments").all(
+        raw_comments = self.expert_endpoint("key_comments").all(
             params=params, parent_id=project_id, resource_id=key_id
         )
         return CommentsCollection(raw_comments)
@@ -60,7 +59,7 @@ class CommentMethods(EndpointProviderMixin):
         :type comment_id: int or str
         :return: Comment model
         """
-        raw_comment = self.get_endpoint("key_comments").find(
+        raw_comment = self.expert_endpoint("key_comments").find(
             parent_id=project_id, resource_id=key_id, subresource_id=comment_id
         )
         return CommentModel(raw_comment)
@@ -80,14 +79,14 @@ class CommentMethods(EndpointProviderMixin):
         :type params: list or dict
         :return: Collection of comments
         """
-        raw_comments = self.get_endpoint("key_comments").create(
+        raw_comments = self.expert_endpoint("key_comments").create(
             params=params, wrapper_attr="comments", parent_id=project_id, resource_id=key_id
         )
         return CommentsCollection(raw_comments)
 
     def delete_key_comment(
         self, project_id: str, key_id: str | int, comment_id: str | int
-    ) -> dict[str, Any]:
+    ) -> ApiResponse:
         """Deletes a given key comment.
 
         :param str project_id: ID of the project
@@ -97,7 +96,7 @@ class CommentMethods(EndpointProviderMixin):
         :type comment_id: int or str
         :return: Dictionary with project ID and "comment_deleted" set to True
         """
-        response = self.get_endpoint("key_comments").delete(
+        response = self.expert_endpoint("key_comments").delete(
             parent_id=project_id, resource_id=key_id, subresource_id=comment_id
         )
         return response

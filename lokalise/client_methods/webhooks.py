@@ -8,8 +8,9 @@ from typing import Any
 
 from lokalise.collections.webhooks import WebhooksCollection
 from lokalise.models.webhook import WebhookModel
+from lokalise.response.expert import ApiResponse
 
-from .endpoint_provider import EndpointProviderMixin
+from ..mixins.endpoint_provider import EndpointProviderMixin
 
 
 class WebhookMethods(EndpointProviderMixin):
@@ -24,7 +25,7 @@ class WebhookMethods(EndpointProviderMixin):
         :param dict params: Pagination parameters
         :return: Webhook collection
         """
-        raw_webhooks = self.get_endpoint("webhooks").all(params=params, parent_id=project_id)
+        raw_webhooks = self.expert_endpoint("webhooks").all(params=params, parent_id=project_id)
         return WebhooksCollection(raw_webhooks)
 
     def webhook(self, project_id: str, webhook_id: str) -> WebhookModel:
@@ -34,7 +35,7 @@ class WebhookMethods(EndpointProviderMixin):
         :param str webhook_id: ID of the webhook to fetch
         :return: Webhook model
         """
-        raw_webhook = self.get_endpoint("webhooks").find(
+        raw_webhook = self.expert_endpoint("webhooks").find(
             parent_id=project_id, resource_id=webhook_id
         )
         return WebhookModel(raw_webhook)
@@ -46,7 +47,7 @@ class WebhookMethods(EndpointProviderMixin):
         :param dict params: Webhook parameters
         :return: Webhook model
         """
-        raw_webhook = self.get_endpoint("webhooks").create(params=params, parent_id=project_id)
+        raw_webhook = self.expert_endpoint("webhooks").create(params=params, parent_id=project_id)
         return WebhookModel(raw_webhook)
 
     def update_webhook(
@@ -59,31 +60,31 @@ class WebhookMethods(EndpointProviderMixin):
         :param dict params: Webhook parameters
         :return: Webhook model
         """
-        raw_webhook = self.get_endpoint("webhooks").update(
+        raw_webhook = self.expert_endpoint("webhooks").update(
             params=params, parent_id=project_id, resource_id=webhook_id
         )
         return WebhookModel(raw_webhook)
 
-    def delete_webhook(self, project_id: str, webhook_id: str) -> dict[str, Any]:
+    def delete_webhook(self, project_id: str, webhook_id: str) -> ApiResponse:
         """Deletes a webhook.
 
         :param str project_id: ID of the project
         :param str webhook_id: ID of the webhook to delete
         :return: Dict with project ID and `webhook_deleted` set to True
         """
-        response = self.get_endpoint("webhooks").delete(
+        response = self.expert_endpoint("webhooks").delete(
             parent_id=project_id, resource_id=webhook_id
         )
         return response
 
-    def regenerate_webhook_secret(self, project_id: str, webhook_id: str) -> dict[str, Any]:
+    def regenerate_webhook_secret(self, project_id: str, webhook_id: str) -> ApiResponse:
         """Regenerates a secret key for the webhook.
 
         :param str project_id: ID of the project
         :param str webhook_id: ID of the webhook to regenerate secret for
         :return: Dict with project ID and `secret` with the new secret's value
         """
-        response = self.get_endpoint("webhooks").regenerate_secret(
+        response = self.expert_endpoint("webhooks").regenerate_secret(
             parent_id=project_id, resource_id=webhook_id
         )
         return response

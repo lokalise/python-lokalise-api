@@ -6,7 +6,7 @@ This module contains API client definition for translation memories.
 
 from lokalise.collections.translation_memories import TranslationMemoriesCollection
 
-from .endpoint_provider import EndpointProviderMixin
+from ..mixins.endpoint_provider import EndpointProviderMixin
 
 
 class TranslationMemoriesMethods(EndpointProviderMixin):
@@ -18,5 +18,5 @@ class TranslationMemoriesMethods(EndpointProviderMixin):
         :param str project_id: ID of the project
         :return: Collection of translation memories
         """
-        raw_tms = self.get_endpoint("translation_memories").all(parent_id=project_id)
+        raw_tms = self.expert_endpoint("translation_memories").all(parent_id=project_id)
         return TranslationMemoriesCollection(raw_tms)

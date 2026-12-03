@@ -1,0 +1,128 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: GET
+    uri: https://api.lokalise.com/vantage/v1/teams/9ef160a0-d4c7-45f5-ab80-bc9e22e95b12/projects?limit=2
+  response:
+    body:
+      string: '{"data":[{"projectId":"019d29d9-de47-7a57-ac2d-53194197d213","teamId":"9ef160a0-d4c7-45f5-ab80-bc9e22e95b12","name":"Alice","description":"","baseLanguage":{"languageId":"019d29d9-de52-7ba2-87c6-b5355ebf9c72","locale":"en"},"targetLanguages":[{"languageId":"019d29d9-de52-7ba2-87c6-b5355efd2aa7","locale":"fr"}],"translationSettings":{"workflowType":"AI_HUMAN_REVIEW","reviewThreshold":"FULL_REVIEW","reviewTurnaroundDays":5},"contentSourceType":"file","contentSourceName":null,"projectType":"marketing"},{"projectId":"019d3e4b-4342-71fd-9ade-7a058973ea62","teamId":"9ef160a0-d4c7-45f5-ab80-bc9e22e95b12","name":"GDrive","description":"","baseLanguage":{"languageId":"019d3e4b-4349-7c7a-897a-6ace780a1b70","locale":"en"},"targetLanguages":[{"languageId":"019d3e4b-4349-7c7a-897a-6ace78f91fa2","locale":"fr"}],"translationSettings":{"workflowType":"AI_ONLY","reviewThreshold":null,"reviewTurnaroundDays":5},"contentSourceType":"google-drive","contentSourceName":"Google
+        Drive","projectType":"marketing_integrations"}],"meta":{"count":2,"cursor":"eyIxIjo2MDE1ODIsIjIiOiJhc2MifQ==","hasMore":true}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '1095'
+      Content-Type:
+      - application/json; charset=utf-8
+      access-control-allow-credentials:
+      - 'true'
+      access-control-expose-headers:
+      - Access-Control-Allow-Origin, Access-Control-Allow-Methods, Access-Control-Allow-Headers
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - e9100552-2e47-9f38-9769-e93d084accc7
+      x-xss-protection:
+      - '0'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: GET
+    uri: https://api.lokalise.com/vantage/v1/teams/9ef160a0-d4c7-45f5-ab80-bc9e22e95b12/projects?limit=2&after=eyIxIjo2MDE1ODIsIjIiOiJhc2MifQ%3D%3D
+  response:
+    body:
+      string: '{"data":[{"projectId":"019e644f-6cf6-7171-bc38-6b9e766f800a","teamId":"9ef160a0-d4c7-45f5-ab80-bc9e22e95b12","name":"Webflow
+        demo","description":"","baseLanguage":{"languageId":"019e644f-6cfc-7263-924f-7004527bc987","locale":"en"},"targetLanguages":[{"languageId":"019e644f-6cfc-7263-924f-700453ddeb6a","locale":"de"},{"languageId":"019e644f-6cfc-7263-924f-700452ae70a8","locale":"fr"},{"languageId":"019e644f-6cfc-7263-924f-7004535775e6","locale":"es"}],"translationSettings":{"workflowType":"AI_HUMAN_REVIEW","reviewThreshold":"CRITICAL_MAJOR_MINOR","reviewTurnaroundDays":5},"contentSourceType":null,"contentSourceName":null,"projectType":"marketing_integrations"},{"projectId":"019eac5b-c3c1-7d41-ac54-b546cf011625","teamId":"9ef160a0-d4c7-45f5-ab80-bc9e22e95b12","name":"Braze","description":"","baseLanguage":{"languageId":"019eac5b-c3c6-72c9-b5cf-213bec5d19d0","locale":"en"},"targetLanguages":[{"languageId":"019eac5b-c3c6-72c9-b5cf-213beccb47db","locale":"de"}],"translationSettings":{"workflowType":"AI_ONLY","reviewThreshold":null,"reviewTurnaroundDays":5},"contentSourceType":"braze-ce","contentSourceName":"Braze","projectType":"marketing_integrations"}],"meta":{"count":2,"cursor":"eyIxIjo2MTg5MjAsIjIiOiJhc2MifQ==","hasMore":true}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '1246'
+      Content-Type:
+      - application/json; charset=utf-8
+      access-control-allow-credentials:
+      - 'true'
+      access-control-expose-headers:
+      - Access-Control-Allow-Origin, Access-Control-Allow-Methods, Access-Control-Allow-Headers
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - 845d9d4c-c51a-9833-92e2-c39201efbe30
+      x-xss-protection:
+      - '0'
+    status:
+      code: 200
+      message: OK
+version: 1

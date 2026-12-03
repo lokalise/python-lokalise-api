@@ -4,7 +4,7 @@ Tests for the Audit logs endpoint.
 
 import pytest
 from lokalise.client_v1 import ClientV1
-from lokalise.errors import BadRequest
+from lokalise.errors.expert import BadRequest
 
 
 @pytest.mark.vcr

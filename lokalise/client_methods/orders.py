@@ -9,7 +9,7 @@ from typing import Any
 from lokalise.collections.orders import OrdersCollection
 from lokalise.models.order import OrderModel
 
-from .endpoint_provider import EndpointProviderMixin
+from ..mixins.endpoint_provider import EndpointProviderMixin
 
 
 class OrderMethods(EndpointProviderMixin):
@@ -25,7 +25,7 @@ class OrderMethods(EndpointProviderMixin):
         :param dict params: (optional) Pagination params
         :return: Collection of orders
         """
-        raw_orders = self.get_endpoint("orders").all(parent_id=team_id, params=params)
+        raw_orders = self.expert_endpoint("orders").all(parent_id=team_id, params=params)
         return OrdersCollection(raw_orders)
 
     def order(self, team_id: int | str, order_id: str) -> OrderModel:
@@ -36,7 +36,7 @@ class OrderMethods(EndpointProviderMixin):
         :param str order_id: ID of the order
         :return: Order model
         """
-        raw_order = self.get_endpoint("orders").find(parent_id=team_id, resource_id=order_id)
+        raw_order = self.expert_endpoint("orders").find(parent_id=team_id, resource_id=order_id)
         return OrderModel(raw_order)
 
     def create_order(self, team_id: int | str, params: dict[str, Any] | None) -> OrderModel:
@@ -47,5 +47,5 @@ class OrderMethods(EndpointProviderMixin):
         :param dict params: Order parameters
         :return: Order model
         """
-        raw_order = self.get_endpoint("orders").create(parent_id=team_id, params=params)
+        raw_order = self.expert_endpoint("orders").create(parent_id=team_id, params=params)
         return OrderModel(raw_order)

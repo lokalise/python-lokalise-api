@@ -3,7 +3,7 @@ from typing import Any
 from lokalise.models.base_model import BaseModel
 
 class ContributorModel(BaseModel):
-    user_id: int
+    user_id: int | None
     email: str
     fullname: str
     created_at: str

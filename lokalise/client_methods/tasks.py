@@ -8,8 +8,9 @@ from typing import Any
 
 from lokalise.collections.tasks import TasksCollection
 from lokalise.models.task import TaskModel
+from lokalise.response.expert import ApiResponse
 
-from .endpoint_provider import EndpointProviderMixin
+from ..mixins.endpoint_provider import EndpointProviderMixin
 
 
 class TaskMethods(EndpointProviderMixin):
@@ -22,7 +23,7 @@ class TaskMethods(EndpointProviderMixin):
         :param dict params: (optional) Request parameters
         :return: Collection of tasks
         """
-        raw_tasks = self.get_endpoint("tasks").all(params=params, parent_id=project_id)
+        raw_tasks = self.expert_endpoint("tasks").all(params=params, parent_id=project_id)
         return TasksCollection(raw_tasks)
 
     def task(self, project_id: str, task_id: str | int) -> TaskModel:
@@ -33,7 +34,7 @@ class TaskMethods(EndpointProviderMixin):
         :type task_id: int or str
         :return: Task model
         """
-        raw_task = self.get_endpoint("tasks").find(parent_id=project_id, resource_id=task_id)
+        raw_task = self.expert_endpoint("tasks").find(parent_id=project_id, resource_id=task_id)
         return TaskModel(raw_task)
 
     def create_task(self, project_id: str, params: dict[str, Any]) -> TaskModel:
@@ -43,7 +44,7 @@ class TaskMethods(EndpointProviderMixin):
         :param dict params: Task parameters
         :return: Task model
         """
-        raw_task = self.get_endpoint("tasks").create(params=params, parent_id=project_id)
+        raw_task = self.expert_endpoint("tasks").create(params=params, parent_id=project_id)
         return TaskModel(raw_task)
 
     def update_task(
@@ -57,12 +58,12 @@ class TaskMethods(EndpointProviderMixin):
         :param dict params: Task parameters
         :return: Task model
         """
-        raw_task = self.get_endpoint("tasks").update(
+        raw_task = self.expert_endpoint("tasks").update(
             params=params, parent_id=project_id, resource_id=task_id
         )
         return TaskModel(raw_task)
 
-    def delete_task(self, project_id: str, task_id: str | int) -> dict[str, Any]:
+    def delete_task(self, project_id: str, task_id: str | int) -> ApiResponse:
         """Deletes a task.
 
         :param str project_id: ID of the project
@@ -70,5 +71,5 @@ class TaskMethods(EndpointProviderMixin):
         :type task_id: int or str
         :return: Dictionary with the project ID and "task_deleted": True
         """
-        response = self.get_endpoint("tasks").delete(parent_id=project_id, resource_id=task_id)
+        response = self.expert_endpoint("tasks").delete(parent_id=project_id, resource_id=task_id)
         return response
