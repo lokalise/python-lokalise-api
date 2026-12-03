@@ -1,6 +1,8 @@
 Content units endpoint
 ======================
 
+.. py:currentmodule:: lokalise.client_vantage
+  
 `Content units documentation <https://developers.lokalise.com/reference/get_v1-projects-projectid-items-itemid-content-units-1>`_.
 
 Fetch content units

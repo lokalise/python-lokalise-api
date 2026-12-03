@@ -1,6 +1,8 @@
 Imports endpoint
 ================
 
+.. py:currentmodule:: lokalise.client_vantage
+  
 `Imports documentation <https://developers.lokalise.com/reference/post_v1-projects-projectid-imports>`_.
 
 Create an import

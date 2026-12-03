@@ -5,8 +5,8 @@ Audit logs endpoint
 
 .. important::
 
-This endpoint is only available through :class:`lokalise.ClientV1`.
-It is not supported by the standard :class:`lokalise.Client`.
+  This endpoint is only available through :class:`lokalise.ClientV1`.
+  It is not supported by the standard :class:`lokalise.Client`.
 
 Initialize the client as follows:
 

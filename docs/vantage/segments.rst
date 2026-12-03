@@ -1,6 +1,8 @@
 Segments endpoint
 =================
 
+.. py:currentmodule:: lokalise.client_vantage
+  
 `List segments documentation <https://developers.lokalise.com/reference/get_v1-projects-projectid-content-units-contentunitid-segments-1>`_.
 
 `Update segment documentation <https://developers.lokalise.com/reference/patch_v1-projects-projectid-segments-segmentid>`_.

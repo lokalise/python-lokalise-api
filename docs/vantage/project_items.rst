@@ -1,6 +1,8 @@
 Project items endpoint
 ======================
 
+.. py:currentmodule:: lokalise.client_vantage
+  
 `Project items documentation <https://developers.lokalise.com/reference/get_v1-projects-projectid-items-1>`_.
 
 Fetch project items

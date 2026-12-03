@@ -1,6 +1,8 @@
 Projects endpoint
 =================
 
+.. py:currentmodule:: lokalise.client_vantage
+  
 `List projects documentation <https://developers.lokalise.com/reference/get_v1-teams-teamid-projects>`_.
 
 `Get a project documentation <https://developers.lokalise.com/reference/get_v1-projects-projectid>`_.

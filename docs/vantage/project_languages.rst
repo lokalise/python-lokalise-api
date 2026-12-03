@@ -1,6 +1,8 @@
 Project languages endpoint
 ==========================
 
+.. py:currentmodule:: lokalise.client_vantage
+  
 `Project languages documentation <https://developers.lokalise.com/reference/get_v1-projects-projectid-languages>`_.
 
 Fetch project languages

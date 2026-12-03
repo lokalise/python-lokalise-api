@@ -1,6 +1,8 @@
 Exports endpoint
 ================
 
+.. py:currentmodule:: lokalise.client_vantage
+  
 `List exports documentation <https://developers.lokalise.com/reference/get_v1-projects-projectid-exports>`_.
 
 `Get an export documentation <https://developers.lokalise.com/reference/get_v1-projects-projectid-exports-exportid>`_.

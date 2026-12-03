@@ -49,6 +49,7 @@ Expert API
   :maxdepth: 2
 
   api/getting_started
+  api/audit_logs
   api/branches
   api/comments
   api/contributors

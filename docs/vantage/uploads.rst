@@ -1,6 +1,8 @@
 Uploads endpoint
 ================
 
+.. py:currentmodule:: lokalise.client_vantage
+  
 `List uploads documentation <https://developers.lokalise.com/reference/get_v1-projects-projectid-uploads>`_.
 
 `Stage uploads documentation <https://developers.lokalise.com/reference/post_v1-projects-projectid-uploads>`_.

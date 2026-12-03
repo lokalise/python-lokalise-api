@@ -152,7 +152,7 @@ don't unintentionally replace previously imported content.
 
 
 Step 1: Register the files
--------------------------
+--------------------------
 
 Before transferring any file contents, we need to register the files
 with Lokalise. For each file, provide its name, MIME type, size in bytes,
@@ -224,7 +224,7 @@ files instead.
 
 
 Step 2: Upload the file contents to S3
--------------------------------------
+--------------------------------------
 
 Now that we have the upload targets, we can transfer the actual files.
 
@@ -353,7 +353,7 @@ Choose one of these approaches. There is no need to call both.
 
 
 Step 4: Wait until the files are ready
--------------------------------------
+--------------------------------------
 
 To monitor processing progress, use ``client.uploads()`` with the
 ``filter-batch-id`` parameter.
@@ -484,7 +484,7 @@ word counts and detected locales.
 
 
 Step 5: Import the files
------------------------
+------------------------
 
 Once the files are ready, we can import them into the project:
 
@@ -527,7 +527,7 @@ are already available in the project.
 
 
 Step 6: Wait for the import to finish
-------------------------------------
+-------------------------------------
 
 We can reuse our polling helper, this time waiting for the
 ``IMPORTED`` status:

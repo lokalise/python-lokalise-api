@@ -1,6 +1,8 @@
 Tasks endpoint
 ==============
 
+.. py:currentmodule:: lokalise.client_vantage
+  
 `Tasks documentation <https://developers.lokalise.com/reference/get_v1-teams-teamid-projects-projectid-tasks>`_.
 
 Fetch tasks

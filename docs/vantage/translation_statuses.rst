@@ -1,6 +1,8 @@
 Translation statuses endpoint
 =============================
 
+.. py:currentmodule:: lokalise.client_vantage
+  
 `Translation status documentation <https://developers.lokalise.com/reference/get_v1-projects-projectid-translation-statuses-importid>`_.
 
 Fetch translation status
