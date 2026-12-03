@@ -2,13 +2,12 @@
 Tests for Vantage API task client methods.
 """
 
-import pytest
 from typing import cast
 
+import pytest
 from lokalise import ClientVantage
 from lokalise.collections.vantage.tasks import TasksCollection
 from lokalise.models.vantage.task import TaskModel
-
 
 PROJECT_ID = "019d29d9-de47-7a57-ac2d-53194197d213"
 TEAM_ID = "9ef160a0-d4c7-45f5-ab80-bc9e22e95b12"

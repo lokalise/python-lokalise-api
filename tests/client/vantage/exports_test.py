@@ -5,13 +5,11 @@ Tests for Vantage API export client methods.
 from unittest.mock import Mock, patch
 
 import pytest
-from requests import Response
-
 from lokalise import ClientVantage
 from lokalise.collections.vantage.exports import ExportsCollection
 from lokalise.models.vantage.export import ExportModel
 from lokalise.models.vantage.export_download_url import ExportDownloadUrlModel
-
+from requests import Response
 
 PROJECT_ID = "019d29d9-de47-7a57-ac2d-53194197d213"
 EXPORT_ID = "01a18300-4673-dba9-f455-e2e7a99e8768"
@@ -37,12 +35,8 @@ def test_exports(client_vantage: ClientVantage) -> None:
         assert export.export_id == export.raw_data["exportId"]
         assert export.status == export.raw_data["status"]
         assert export.created_at == export.raw_data["createdAt"]
-        assert export.total_items_count == export.raw_data.get(
-            "totalItemsCount"
-        )
-        assert export.processed_items_count == export.raw_data.get(
-            "processedItemsCount"
-        )
+        assert export.total_items_count == export.raw_data.get("totalItemsCount")
+        assert export.processed_items_count == export.raw_data.get("processedItemsCount")
         assert export.fail_reason == export.raw_data.get("failReason")
 
         assert export.warnings == []
@@ -201,9 +195,7 @@ def test_create_export_with_locales(
 
 
 def test_export_download_url(client_vantage: ClientVantage) -> None:
-    download_url = (
-        "https://example.com/exports/archive.zip?token=test-token"
-    )
+    download_url = "https://example.com/exports/archive.zip?token=test-token"
 
     response = Mock(spec=Response)
     response.status_code = 200
@@ -232,6 +224,7 @@ def test_export_download_url(client_vantage: ClientVantage) -> None:
         client_vantage,
         f"projects/{PROJECT_ID}/exports/{EXPORT_ID}/download-url",
     )
+
 
 def test_create_export_defaults_to_empty_body(
     client_vantage: ClientVantage,

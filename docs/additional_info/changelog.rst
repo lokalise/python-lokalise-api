@@ -3,10 +3,18 @@
 Changelog
 =========
 
-Unreleased
-----------
+6.0.0 (03-Dec-2026)
+-------------------
 
+* Add full support for the Lokalise Vantage API via the new `ClientVantage` client
+* Add Vantage-specific models, collections, cursor pagination, and error handling
+* Reorganize the internal endpoint, response, and client architecture
+* Move API exceptions to `lokalise.errors.expert` and `lokalise.errors.vantage` (breaking change)
 * Remove `reset_client()`. If you need a fresh client, create a new instance instead
+* Fix HTTP compression handling when compression is disabled
+* Update type annotations and stubs
+* Add comprehensive Vantage API documentation, including a file upload and import guide
+* Expand test coverage, including an end-to-end file upload and import workflow
 
 5.0.0 (26-Oct-2026)
 -------------------

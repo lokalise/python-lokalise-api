@@ -1,6 +1,5 @@
 from lokalise.models.vantage.base_model import VantageModel
 
-
 class ExportModel(VantageModel):
     export_id: str | None
     status: str | None

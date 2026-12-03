@@ -84,6 +84,16 @@ Vantage API
 
   vantage/getting_started
   vantage/content_units
+  vantage/exports
+  vantage/imports
+  vantage/project_items
+  vantage/project_languages
+  vantage/projects
+  vantage/segments
+  vantage/tasks
+  vantage/translation_statuses
+  vantage/uploads
+  vantage/uploads_and_imports
 
 Additional information
 ----------------------

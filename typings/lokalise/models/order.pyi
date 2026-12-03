@@ -4,8 +4,8 @@ from lokalise.models.base_model import BaseModel
 
 class OrderModel(BaseModel):
     order_id: str
-    project_id: str
-    branch: str
+    project_id: str | None
+    branch: str | None
     payment_method: str | None
     card_id: int | str
     status: str

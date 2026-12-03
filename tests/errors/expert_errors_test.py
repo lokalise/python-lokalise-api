@@ -12,6 +12,7 @@ from lokalise.errors.expert import (
     NotFound,
     _as_int_maybe,  # pyright: ignore[reportPrivateUsage]
     _coalesce,  # pyright: ignore[reportPrivateUsage]
+    _json_loads_obj_or_none,  # pyright: ignore[reportPrivateUsage]
     _pick_details,  # pyright: ignore[reportPrivateUsage]
     error_from_http,
     parse_api_error,
@@ -340,3 +341,35 @@ def test_as_int_maybe_returns_false_when_int_conversion_fails():
 def test_pick_details_returns_details_dict_as_is():
     """Checks that _pick_details returns details when it is already a dict"""
     assert _pick_details({"details": {"field": "name"}}) == {"field": "name"}
+
+
+def test_client_http_error_str_without_parsed() -> None:
+    exc = ClientHTTPError("Nope", 400)
+
+    assert exc.parsed is None
+    assert str(exc) == "400 Nope"
+
+
+def test_client_http_error_str_without_reason() -> None:
+    exc = ClientHTTPError(
+        "Nope",
+        400,
+        parsed=APIError(
+            status=400,
+            message="Nope",
+            reason="",
+            raw="{}",
+            code=123,
+            details=None,
+        ),
+    )
+
+    assert str(exc) == "400 Nope | code=123"
+
+
+@pytest.mark.parametrize(
+    "body",
+    ["[]", "[1, 2]", '"hello"', "123", "1.5", "true", "false", "null"],
+)
+def test_json_loads_obj_or_none_rejects_non_objects(body: str) -> None:
+    assert _json_loads_obj_or_none(body) is None

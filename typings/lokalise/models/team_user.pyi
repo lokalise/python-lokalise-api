@@ -1,7 +1,7 @@
 from lokalise.models.base_model import BaseModel
 
 class TeamUserModel(BaseModel):
-    user_id: int
+    user_id: int | None
     email: str
     fullname: str
     created_at: str

@@ -12,8 +12,9 @@ if TYPE_CHECKING:
     from lokalise.endpoints.projects_endpoint import ProjectsEndpoint
     from lokalise.endpoints.team_user_groups_endpoint import TeamUserGroupsEndpoint
     from lokalise.endpoints.translation_statuses_endpoint import TranslationStatusesEndpoint
-    from lokalise.endpoints.webhooks_endpoint import WebhooksEndpoint
     from lokalise.endpoints.vantage.exports_endpoint import ExportsEndpoint
+    from lokalise.endpoints.vantage.uploads_endpoint import UploadsEndpoint
+    from lokalise.endpoints.webhooks_endpoint import WebhooksEndpoint
 
 
 class EndpointProviderMixin(Protocol):
@@ -75,6 +76,12 @@ class EndpointProviderMixin(Protocol):
 
     @overload
     def vantage_endpoint(self, name: Literal["exports"]) -> ExportsEndpoint: ...
+
+    @overload
+    def vantage_endpoint(
+        self,
+        name: Literal["uploads"],
+    ) -> UploadsEndpoint: ...
 
     @overload
     def vantage_endpoint(self, name: str) -> BaseVantageEndpoint: ...

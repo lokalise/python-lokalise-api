@@ -13,8 +13,6 @@ from lokalise.models.vantage.base_model import VantageModel
 class ExportDownloadUrlModel(VantageModel):
     """Represents a download URL for a completed Vantage export."""
 
-    ATTRS: ClassVar[tuple[str, ...]] = (
-        "download_url",
-    )
+    ATTRS: ClassVar[tuple[str, ...]] = ("download_url",)
 
     download_url: str | None

@@ -23,6 +23,9 @@ class BaseResponse(dict[str, Any], ABC):
 
         self._check_error(response, raw_data)
 
+        if raw_data is None and response.status_code == 202:
+            raw_data = {}
+
         if not isinstance(raw_data, dict):
             raise TypeError("Expected API response JSON to be an object")
 

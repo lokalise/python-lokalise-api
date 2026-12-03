@@ -1,0 +1,58 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - identity
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-lokalise-api plugin/5.0.0
+      x-api-token:
+      - FILTERED
+    method: GET
+    uri: https://api.lokalise.com/vantage/v1/projects/019d29d9-de47-7a57-ac2d-53194197d213/uploads
+  response:
+    body:
+      string: '{"data":[{"uploadId":"01a183e0-58cd-1695-f3ef-2ff149b11424","batchId":"01a183e0-588f-4d57-ab46-427e4c9a0085","fileName":"vantage-ruby-96416bbdbb7d.html","size":97,"createdAt":"2026-10-28T18:58:00.526Z","status":"IMPORTED","wordCount":8,"locale":"en","itemId":"01a183e0-74b2-79e8-f793-3a8f9dfb7485"},{"uploadId":"01a183e0-5896-3ab3-ba7e-f1bfbf9ec379","batchId":"01a183e0-588f-4d57-ab46-427e4c9a0085","fileName":"vantage-ruby-96416bbdbb7d.md","size":45,"createdAt":"2026-10-28T18:58:00.472Z","status":"IMPORTED","wordCount":8,"locale":"en","itemId":"01a183e0-751b-3e53-60fb-909788c404c2"},{"uploadId":"01a183d0-7f7c-beb7-df13-1bf4c38f9a5b","batchId":"01a183d0-7f74-fcb4-12bd-c3baa415e90c","fileName":"sdk-test-8c1c35a56e2d.json","size":17,"createdAt":"2026-10-28T18:40:41.854Z","status":"UPLOADING"},{"uploadId":"01a15466-5554-b19c-e2b4-ae4136ab9526","batchId":"01a15466-5517-75af-a199-4b4588c5049f","fileName":"vantage-test.html","size":100,"createdAt":"2026-10-19T13:42:35.093Z","status":"UPLOADING"},{"uploadId":"01a15466-551e-a86c-64e4-15212b4d97ed","batchId":"01a15466-5517-75af-a199-4b4588c5049f","fileName":"vantage-test.md","size":48,"createdAt":"2026-10-19T13:42:35.040Z","status":"UPLOADING"},{"uploadId":"01a15462-0fd0-7e85-3395-a3f14c8d4e85","batchId":"01a15462-0f95-ada0-169a-b099132a2c55","fileName":"vantage-test.html","size":100,"createdAt":"2026-10-19T13:37:55.154Z","status":"IMPORTED","wordCount":9,"locale":"nl","itemId":"01a15477-1da2-c3f6-14d6-0b0e236fbd61"},{"uploadId":"01a15462-0f9c-4b58-768c-9317ea978b2a","batchId":"01a15462-0f95-ada0-169a-b099132a2c55","fileName":"vantage-test.md","size":48,"createdAt":"2026-10-19T13:37:55.102Z","status":"IMPORTED","wordCount":9,"locale":"nl","itemId":"01a15477-1d74-0ae2-8df8-d51c191ef5c0"},{"uploadId":"01a15460-c87f-ed92-6c8f-be7bb73ac97a","batchId":"01a15460-c841-e8dc-f83f-f555a9a9395e","fileName":"vantage-test.html","size":100,"createdAt":"2026-10-19T13:36:31.361Z","status":"UPLOADING"},{"uploadId":"01a15460-c846-7963-b41f-6afc2c29fe99","batchId":"01a15460-c841-e8dc-f83f-f555a9a9395e","fileName":"vantage-test.md","size":48,"createdAt":"2026-10-19T13:36:31.304Z","status":"UPLOADING"},{"uploadId":"01a1545a-b4d3-9ca5-dba8-e213361bcef0","batchId":"01a1545a-b48f-47a3-d2bd-953ac4c2427d","fileName":"vantage-test.html","size":100,"createdAt":"2026-10-19T13:29:53.110Z","status":"UPLOADING"},{"uploadId":"01a1545a-b49a-8243-6f67-ec3eed132bd5","batchId":"01a1545a-b48f-47a3-d2bd-953ac4c2427d","fileName":"vantage-test.md","size":48,"createdAt":"2026-10-19T13:29:53.051Z","status":"UPLOADING"},{"uploadId":"019efe5f-f028-703d-883c-2c03c6ae7a84","batchId":"019d29d9-de47-7a57-ac2d-53194197d213","fileName":"alice.docx","size":7079,"createdAt":"2026-06-25T10:42:40.808Z","status":"IMPORTED","wordCount":407,"locale":"en","itemId":"019efe60-00ef-a7a1-c448-74e764fdbdea"},{"uploadId":"019d29d9-fa77-775d-8dc3-c38616fb3b20","batchId":"019d29d9-de47-7a57-ac2d-53194197d213","fileName":"alice.md","size":2174,"createdAt":"2026-03-26T11:14:04.535Z","status":"IMPORTED","wordCount":407,"locale":"en","itemId":"019d29da-3f21-dad8-0084-175d6fea47d2"}],"meta":{"count":13,"cursor":"019d29d9-fa77-775d-8dc3-c38616fb3b20","hasMore":false}}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '3191'
+      Content-Type:
+      - application/json; charset=utf-8
+      content-security-policy:
+      - 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action
+        ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src
+        ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+      cross-origin-opener-policy:
+      - same-origin
+      cross-origin-resource-policy:
+      - same-origin
+      origin-agent-cluster:
+      - ?1
+      referrer-policy:
+      - no-referrer
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-permitted-cross-domain-policies:
+      - none
+      x-request-id:
+      - c1535065-3f54-9fbf-8ec9-9f096139dcb6
+      x-xss-protection:
+      - '0'
+    status:
+      code: 200
+      message: OK
+version: 1

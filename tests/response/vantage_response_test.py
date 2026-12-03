@@ -185,3 +185,30 @@ def test_response_handles_empty_body() -> None:
 
     assert result["_raw_body"] == ""
     assert result.status_code == 204
+
+
+def test_accepts_null_response_with_status_202() -> None:
+    response = Mock(spec=Response)
+    response.status_code = 202
+    response.headers = {}
+    response.text = "null"
+    response.json.return_value = None
+
+    result = VantageResponse(response)
+
+    assert result == {}
+    assert result.status_code == 202
+
+
+def test_rejects_null_response_with_status_200() -> None:
+    response = Mock(spec=Response)
+    response.status_code = 200
+    response.headers = {}
+    response.text = "null"
+    response.json.return_value = None
+
+    with pytest.raises(
+        TypeError,
+        match="Expected API response JSON to be an object",
+    ):
+        VantageResponse(response)

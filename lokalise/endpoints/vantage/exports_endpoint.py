@@ -18,9 +18,7 @@ class ExportsEndpoint(BaseVantageEndpoint):
     PATH = "projects/$project_id/exports"
     FIND_PATH = "projects/$project_id/exports/$export_id"
 
-    DOWNLOAD_URL_PATH: ClassVar[str] = (
-        "projects/$project_id/exports/$export_id/download-url"
-    )
+    DOWNLOAD_URL_PATH: ClassVar[str] = "projects/$project_id/exports/$export_id/download-url"
 
     def download_url(
         self,
